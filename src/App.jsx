@@ -489,6 +489,7 @@ function App() {
                   />
                 ) : (
                   <Home
+                    userName={currentUser ? currentUser.split('@')[0] : 'Investor'}
                     onSelectStock={handleSelectStock}
                     onViewAllStocks={() => setActiveTab('stocks')}
                     onOpenGuide={() => setActiveTab('guide')}
@@ -523,10 +524,9 @@ function App() {
                     onOpenSettings={() => setShowGuideSettings(true)}
                   />
                 ) : (
-                  <GuideExpanded
-                    onBack={() => setActiveTab('home')}
-                    onOpenSettings={() => setShowGuideSettings(true)}
-                    onOpenQuiz={() => setShowGuideQuiz(true)}
+                  <Guide
+                    onOpenLesson={() => setShowGuideQuiz(false)}
+                    onSwitchToIntermediate={() => setUserExperienceLevel('intermediate')}
                   />
                 )
               )}

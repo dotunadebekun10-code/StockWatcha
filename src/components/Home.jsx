@@ -1,11 +1,38 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, ArrowDownRight, ChevronRight, Sparkles, Newspaper } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, ArrowDownRight, ArrowRight, ChevronUp, Newspaper } from 'lucide-react';
 import { MOCK_STOCKS } from '../data/mockStocks';
 
-export const Home = ({ onSelectStock, onViewAllStocks, onOpenGuide, onOpenMarketMovers, onOpenNews }) => {
+export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, onOpenGuide, onOpenMarketMovers, onOpenNews }) => {
   const [activeMoverTab, setActiveMoverTab] = useState('active'); // 'active' | 'gainers' | 'losers'
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
 
   const featuredStock = MOCK_STOCKS[0]; // Dangote Cement
+
+  const guideCards = [
+    {
+      badge: 'Beginner guide · 3 min read',
+      title: 'Understanding Company Financials',
+      subtitle: 'Learn how to read revenue, profit margins, and P/E ratios on the NGX.',
+    },
+    {
+      badge: 'Beginner guide · 4 min read',
+      title: 'How Dividends Work in Nigeria',
+      subtitle: 'Learn how companies share profits with shareholders.',
+    },
+    {
+      badge: 'Beginner guide · 5 min read',
+      title: 'Reading Market Movers & Volume',
+      subtitle: 'Spot momentum and understand why stock prices move each trading day.',
+    },
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveCardIndex((prev) => (prev + 1) % guideCards.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [guideCards.length]);
 
   const getFilteredMovers = () => {
     if (activeMoverTab === 'gainers') {
@@ -23,26 +50,57 @@ export const Home = ({ onSelectStock, onViewAllStocks, onOpenGuide, onOpenMarket
       data-node-id="1038:41"
       data-name="Home Page for Begineers"
     >
-      {/* Top Welcome Banner */}
-      <div className="bg-gradient-to-r from-[#006B48] to-[#009966] text-white rounded-2xl p-5 mb-6 shadow-md relative overflow-hidden">
-        <div className="relative z-10">
-          <div className="flex items-center gap-1.5 mb-1.5 text-emerald-100 text-[14px]">
-            <span>Good morning</span>
-            <span>👋</span>
-          </div>
-          <h2 className="text-[20px] font-semibold leading-snug tracking-tight mb-3">
-            Understand the market.<br />Make better decisions.
-          </h2>
-          <button 
-            type="button"
+      {/* Top Greeting */}
+      <div className="mb-4">
+        <h1 className="text-[22px] font-bold text-[#17211D] tracking-tight">
+          Good morning, {userName} 👋
+        </h1>
+        <p className="text-[13px] text-[#76837D] font-medium mt-0.5">
+          Lets keep learning and growing
+        </p>
+      </div>
+
+      {/* Green Card Carousel (auto-swipes every 5s) */}
+      <div className="mb-6">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCardIndex}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
             onClick={onOpenGuide}
-            className="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 text-white text-[13px] font-medium px-3 py-1.5 rounded-full transition-colors backdrop-blur-sm cursor-pointer"
+            className="w-full bg-[#009966] text-white rounded-2xl p-5 shadow-md relative overflow-hidden cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Beginner guide: 3 min read</span>
-          </button>
+            <div className="relative z-10">
+              <div className="inline-flex items-center bg-white/20 text-white text-[12px] font-medium px-2.5 py-1 rounded-full mb-2.5 backdrop-blur-sm">
+                <span>{guideCards[activeCardIndex].badge}</span>
+              </div>
+              <h2 className="text-[20px] font-semibold leading-snug tracking-tight mb-1.5">
+                {guideCards[activeCardIndex].title}
+              </h2>
+              <p className="text-[13px] text-emerald-100 leading-relaxed">
+                {guideCards[activeCardIndex].subtitle}
+              </p>
+            </div>
+            <div className="absolute right-[-20px] bottom-[-20px] w-36 h-36 bg-white/10 rounded-full pointer-events-none blur-xl" />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Carousel Dots */}
+        <div className="flex items-center justify-center gap-1.5 mt-2.5">
+          {guideCards.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setActiveCardIndex(idx)}
+              aria-label={`Slide ${idx + 1}`}
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                activeCardIndex === idx ? 'w-5 bg-[#009966]' : 'w-1.5 bg-[#E3EAE6]'
+              }`}
+            />
+          ))}
         </div>
-        <div className="absolute right-[-20px] bottom-[-20px] w-36 h-36 bg-white/10 rounded-full pointer-events-none blur-xl" />
       </div>
 
       {/* Featured: Company to Explore */}
@@ -87,13 +145,13 @@ export const Home = ({ onSelectStock, onViewAllStocks, onOpenGuide, onOpenMarket
               ₦{featuredStock.price.toFixed(2)}
             </span>
             <span className="inline-flex items-center text-[14px] font-medium text-[#00A63E]">
-              <ArrowUpRight className="w-4 h-4 mr-0.5" />
+              <ChevronUp className="w-4 h-4 mr-0.5" />
               +{featuredStock.changePercent}% (₦{featuredStock.change.toFixed(2)})
             </span>
           </div>
 
           {/* Key Metrics Bento */}
-          <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#E3EAE6] text-center mb-4">
+          <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#E3EAE6] text-left mb-4">
             <div>
               <p className="text-[12px] text-[#76837D]">52W High</p>
               <p className="text-[14px] font-semibold text-[#17211D]">₦{featuredStock.high52}</p>
@@ -114,7 +172,7 @@ export const Home = ({ onSelectStock, onViewAllStocks, onOpenGuide, onOpenMarket
             className="w-full h-11 bg-[#006B48] hover:bg-[#00553A] text-white text-[14px] font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Explore Company</span>
-            <ChevronRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>

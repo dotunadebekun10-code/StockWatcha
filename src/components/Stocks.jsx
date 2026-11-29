@@ -42,6 +42,18 @@ export const Stocks = ({ onSelectStock }) => {
         />
       </div>
 
+      {/* Categories Header */}
+      <div className="flex items-center justify-between mb-2.5">
+        <h2 className="text-[15px] font-semibold text-[#17211D]">Categories</h2>
+        <button
+          type="button"
+          onClick={() => setSelectedCategory('All')}
+          className="text-[13px] font-medium text-[#009966] hover:underline cursor-pointer"
+        >
+          View all
+        </button>
+      </div>
+
       {/* Category Pills */}
       <div className="flex gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar">
         {categories.map((cat) => (
@@ -64,9 +76,6 @@ export const Stocks = ({ onSelectStock }) => {
         <h2 className="text-[16px] font-semibold text-[#17211D]">
           {selectedCategory === 'All' ? 'Popular for Beginners' : `${selectedCategory} Stocks`}
         </h2>
-        <span className="text-[13px] text-[#76837D]">
-          {filteredStocks.length} listed
-        </span>
       </div>
 
       {/* Stocks Cards List */}
