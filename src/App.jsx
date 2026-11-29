@@ -77,6 +77,7 @@ function App() {
   const [showIntermediateDetail, setShowIntermediateDetail] = useState(false);
   const [showExperienceLevel, setShowExperienceLevel] = useState(false);
   const [showGuideQuiz, setShowGuideQuiz] = useState(false);
+  const [showGuideLesson, setShowGuideLesson] = useState(false);
 
   // App Theme State
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -430,6 +431,19 @@ function App() {
           />
         )}
 
+        {/* Overlay: Guide Lesson Reader (Figma 2034:8462) */}
+        {!selectedStock && !showMarketMovers && !showNewsList && !showNewsDetail && !showLegalInfo && !showLegal && !showDisclaimer && !showDataSources && !showAppearance && !showPreferences && !showUpdatePassword && !showAccountDetails && !showGuideSettings && !showHelpSupport && !showAbout && !showCompanyDetails && !showIntermediateDetail && !showLiveChat && !showExperienceLevel && !showGuideQuiz && showGuideLesson && (
+          <GuideExpanded
+            key="guide-lesson"
+            onBack={() => setShowGuideLesson(false)}
+            onOpenSettings={() => setShowGuideSettings(true)}
+            onOpenQuiz={() => {
+              setShowGuideLesson(false);
+              setShowGuideQuiz(true);
+            }}
+          />
+        )}
+
         {/* Main Tab Content */}
         {!selectedStock &&
           !showMarketMovers &&
@@ -450,7 +464,8 @@ function App() {
           !showIntermediateDetail &&
           !showLiveChat &&
           !showExperienceLevel &&
-          !showGuideQuiz && (
+          !showGuideQuiz &&
+          !showGuideLesson && (
             <motion.div
               key={activeTab}
               initial={{ opacity: 0, y: 10 }}
@@ -520,12 +535,14 @@ function App() {
               {activeTab === 'guide' && (
                 userExperienceLevel === 'intermediate' ? (
                   <GuideIntermediate
-                    onBack={() => setActiveTab('home')}
+                    onOpenLesson={() => setShowGuideLesson(true)}
                     onOpenSettings={() => setShowGuideSettings(true)}
+                    onSwitchToBeginner={() => setUserExperienceLevel('beginner')}
                   />
                 ) : (
                   <Guide
-                    onOpenLesson={() => setShowGuideQuiz(false)}
+                    onOpenLesson={() => setShowGuideLesson(true)}
+                    onOpenSettings={() => setShowGuideSettings(true)}
                     onSwitchToIntermediate={() => setUserExperienceLevel('intermediate')}
                   />
                 )
@@ -566,14 +583,16 @@ function App() {
               {activeTab === 'profile' && (
                 <Profile
                   userEmail={currentUser}
+                  userLevel={userExperienceLevel === 'intermediate' ? 'Intermediate' : 'Beginner'}
                   onSignOut={handleSignOut}
                   onOpenPreferences={() => setShowPreferences(true)}
                   onOpenAccountDetails={() => setShowAccountDetails(true)}
                   onOpenHelp={() => setShowHelpSupport(true)}
-                  onOpenLiveChat={() => setShowLiveChat(true)}
+                  onOpenDataSources={() => setShowDataSources(true)}
                   onOpenAbout={() => setShowAbout(true)}
                   onOpenLegal={() => setShowLegalInfo(true)}
                   onOpenExperienceLevel={() => setShowExperienceLevel(true)}
+                  onContinueLesson={() => setActiveTab('guide')}
                 />
               )}
             </motion.div>
@@ -600,7 +619,8 @@ function App() {
         !showIntermediateDetail &&
         !showLiveChat &&
         !showExperienceLevel &&
-        !showGuideQuiz && (
+        !showGuideQuiz &&
+        !showGuideLesson && (
           <Navigation
             activeTab={activeTab}
             onTabChange={(tab) => {

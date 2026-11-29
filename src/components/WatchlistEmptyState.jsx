@@ -101,21 +101,6 @@ export const WatchlistEmptyState = ({
           </p>
         </div>
 
-        {/* Feature: Learn as you watch */}
-        <div className="bg-white border border-[#E3EAE6] rounded-2xl p-4 mb-6 shadow-2xs">
-          <div className="flex items-center gap-2.5 mb-1.5">
-            <div className="w-7 h-7 rounded-lg bg-[#E6F5EF] flex items-center justify-center text-[#009966]">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <h2 className="text-[15px] font-bold text-[#17211D]">
-              Learn as you watch
-            </h2>
-          </div>
-          <p className="text-[13px] text-[#414D48] leading-relaxed">
-            Follow companies, see how they grow and why it matters.
-          </p>
-        </div>
-
         {/* Empty State Centerpiece */}
         <div className="bg-white border border-[#E3EAE6] rounded-2xl p-6 text-center shadow-xs mb-5">
           <div className="w-16 h-16 rounded-2xl bg-[#F0F9F5] border border-[#B3DFD0] flex items-center justify-center mx-auto mb-4 text-[#009966]">
@@ -181,11 +166,6 @@ export const WatchlistEmptyState = ({
           </div>
         )}
       </div>
-
-      {/* Copyright footer (Figma 1559:6416) */}
-      <p className="text-center text-[10.5px] text-[#9CA5A0] mt-6">
-        © 2026 Reliance Financial Group. All rights reserved.
-      </p>
 
       {/* Quick Add Bottom Drawer (Figma 1576:7280) */}
       <AnimatePresence>

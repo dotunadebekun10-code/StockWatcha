@@ -36,10 +36,14 @@ export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, on
 
   const getFilteredMovers = () => {
     if (activeMoverTab === 'gainers') {
-      return [...MOCK_STOCKS].sort((a, b) => b.changePercent - a.changePercent);
+      return MOCK_STOCKS.filter((s) => s.isPositive && s.changePercent > 0).sort(
+        (a, b) => b.changePercent - a.changePercent
+      );
     }
     if (activeMoverTab === 'losers') {
-      return [...MOCK_STOCKS].sort((a, b) => a.changePercent - b.changePercent);
+      return MOCK_STOCKS.filter((s) => !s.isPositive || s.changePercent < 0).sort(
+        (a, b) => a.changePercent - b.changePercent
+      );
     }
     return MOCK_STOCKS;
   };

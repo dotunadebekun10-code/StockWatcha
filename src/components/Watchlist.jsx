@@ -1,7 +1,16 @@
-import React from 'react';
-import { ArrowUpRight, ArrowDownRight, Star, Trash2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, ArrowDownRight, Star, Trash2, Search, PlusCircle } from 'lucide-react';
 
 export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onExploreStocks }) => {
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredWatchlist = watchlist.filter(
+    (s) =>
+      s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      s.symbol.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div 
       className="min-h-screen bg-[#F7FAF9] pb-24 pt-4 px-4 sm:px-6 max-w-[440px] mx-auto"
@@ -9,14 +18,49 @@ export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onE
       data-name="Watchlsit Page for Begineers"
     >
       {/* Header */}
-      <div className="mb-6">
-        <h1 className="text-[22px] font-bold text-[#17211D] tracking-tight">
-          My Watchlist
-        </h1>
-        <p className="text-[14px] text-[#76837D] mt-0.5">
-          Track the stocks you're exploring
-        </p>
+      <div className="flex items-start justify-between mb-6">
+        <div>
+          <h1 className="text-[22px] font-bold text-[#17211D] tracking-tight">
+            My Watchlist
+          </h1>
+          <p className="text-[14px] text-[#76837D] mt-0.5">
+            Track the stocks you're exploring
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3 pt-0.5">
+          <button
+            type="button"
+            onClick={() => setShowSearch((prev) => !prev)}
+            aria-label="Search watchlist"
+            className="text-[#17211D] hover:text-[#009966] transition-colors cursor-pointer"
+          >
+            <Search className="w-[24px] h-[24px]" />
+          </button>
+          <button
+            type="button"
+            onClick={onExploreStocks}
+            aria-label="Add stock to watchlist"
+            className="text-[#17211D] hover:text-[#009966] transition-colors cursor-pointer"
+          >
+            <PlusCircle className="w-[24px] h-[24px]" />
+          </button>
+        </div>
       </div>
+
+      {/* Optional inline search input when Search icon is tapped */}
+      {showSearch && (
+        <div className="relative mb-4">
+          <Search className="w-4 h-4 text-[#76837D] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search your watchlist..."
+            className="w-full h-10 pl-10 pr-4 bg-white border border-[#E3EAE6] rounded-xl text-[14px] text-[#17211D] placeholder:text-[#A5B2AC] focus:outline-none focus:ring-2 focus:ring-[#009966]/20 focus:border-[#009966]"
+          />
+        </div>
+      )}
 
       {watchlist.length === 0 ? (
         /* Empty State */
@@ -41,7 +85,7 @@ export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onE
       ) : (
         /* Watchlist Items */
         <div className="flex flex-col gap-3">
-          {watchlist.map((stock) => (
+          {filteredWatchlist.map((stock) => (
             <div
               key={stock.symbol}
               className="bg-white border border-[#E3EAE6] rounded-2xl p-4 flex items-center justify-between shadow-sm hover:border-[#009966]/40 transition-all"

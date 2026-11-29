@@ -1,57 +1,74 @@
 import React, { useState } from 'react';
-import { BookOpen, TrendingUp, BarChart3, ShieldCheck, Coins, Layers, Compass, Check } from 'lucide-react';
+import {
+  BookOpen,
+  TrendingUp,
+  BarChart3,
+  ShieldCheck,
+  Coins,
+  LineChart,
+  Compass,
+  Check,
+  Settings,
+} from 'lucide-react';
 
 /**
  * Guide (Guide Page for Beginners)
  * Strictly follows Figma node 2151:28833:
+ * - Header: "Your Learning Journey" + "Start from the basics and build confidence" + Settings icon
+ * - Status pill: Checkmark + "Your current learning path: Beginner"
  * - Segmented toggle: "Beginner Path" (badge 7) | "Intermediate Path"
- * - Vertical list of lesson cards with title, supporting text, and right-side illustration box
+ * - Exact 7 lesson cards from Figma 2151:28833
  * - Tapping a card opens the lesson reader (GuideExpanded)
  */
-export const Guide = ({ onOpenLesson, onSwitchToIntermediate }) => {
+export const Guide = ({ onOpenLesson, onOpenSettings, onSwitchToIntermediate }) => {
   const [learningPath, setLearningPath] = useState('beginner');
 
   const beginnerCards = [
     {
-      id: 0,
+      moduleIndex: 0,
       title: 'Understanding the Stock Market',
-      subtitle: 'The stock market is where investors buy and sell shares in publicly listed companies',
+      subtitle:
+        'The stock market is where investors buy and sell shares in publicly listed companies',
       icon: TrendingUp,
     },
     {
-      id: 1,
+      moduleIndex: 1,
       title: 'Simple Steps to Research a company Before You Invest',
       subtitle: 'Invest without research is like starting a journey without a map.',
       icon: Compass,
     },
     {
-      id: 2,
+      moduleIndex: 2,
       title: 'Understanding Company Financials',
-      subtitle: 'Starting your investing journey safely is not about perfection. It is about making research, patience and having a clear plan.',
+      subtitle:
+        'Starting your investing journey safely is not about perfection. It is about making research, patience and having a clear plan.',
       icon: BarChart3,
     },
     {
-      id: 0,
-      title: 'How Dividends Work in Nigeria',
-      subtitle: 'Learn how companies share profits with shareholders on the NGX.',
+      moduleIndex: 0,
+      title: 'Understanding Dividends',
+      subtitle:
+        'Find out how dividends work, how they’re calculated and why they aren’t guaranteed.',
       icon: Coins,
     },
     {
-      id: 1,
-      title: 'Managing Risk & Market Volatility',
-      subtitle: 'Understand inflation, interest rates, and how diversification protects your portfolio.',
+      moduleIndex: 1,
+      title: 'The Basics of Risk and Reward in Investing',
+      subtitle: 'Investing is all about balancing risk and reward',
       icon: ShieldCheck,
     },
     {
-      id: 2,
-      title: 'Building Your First Watchlist',
-      subtitle: 'Track companies you understand before committing your capital.',
-      icon: Layers,
+      moduleIndex: 2,
+      title: 'Reading Stock Prices and Market Data',
+      subtitle:
+        'Learn how to interpret share prices, daily movements and the 52-week range.',
+      icon: LineChart,
     },
     {
-      id: 0,
-      title: 'NGX & CSCS Explained',
-      subtitle: 'How the Nigerian Exchange and Central Securities Clearing System work together.',
+      moduleIndex: 0,
+      title: 'Building Confidence as a New Investor',
+      subtitle:
+        'Starting your investing journey can feel exciting, but also a little intimidating',
       icon: BookOpen,
     },
   ];
@@ -60,16 +77,27 @@ export const Guide = ({ onOpenLesson, onSwitchToIntermediate }) => {
     <div
       className="min-h-screen bg-[#F7FAF9] pb-24 pt-6 px-4 sm:px-6 max-w-[440px] mx-auto"
       data-node-id="2151:28833"
-      data-name="Guide Page for Beginners"
+      data-name="Guide Page for Begineers"
     >
-      {/* Page Header */}
-      <div className="mb-5">
-        <h1 className="text-[20px] font-bold text-[#17211D] leading-tight">
-          Your Learning Journey
-        </h1>
-        <p className="text-[14px] text-[#76837D] mt-1">
-          Start from the basics and build confidence
-        </p>
+      {/* Page Header + Settings */}
+      <div className="flex items-start justify-between gap-3 mb-5">
+        <div>
+          <h1 className="text-[20px] font-bold text-[#17211D] leading-tight">
+            Your Learning Journey
+          </h1>
+          <p className="text-[14px] text-[#76837D] mt-1">
+            Start from the basics and build confidence
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onOpenSettings}
+          aria-label="Guide Settings"
+          className="p-1.5 text-[#17211D] hover:text-[#009966] transition-colors cursor-pointer shrink-0"
+        >
+          <Settings className="w-6 h-6" />
+        </button>
       </div>
 
       {/* Current Learning Path Banner */}
@@ -128,20 +156,20 @@ export const Guide = ({ onOpenLesson, onSwitchToIntermediate }) => {
           return (
             <div
               key={index}
-              onClick={() => onOpenLesson && onOpenLesson(card.id)}
-              className="bg-white border border-[#E3EAE6] rounded-2xl p-4 sm:p-5 shadow-sm hover:border-[#009966]/40 hover:shadow-md transition-all cursor-pointer flex items-center justify-between gap-4 min-h-[140px]"
+              onClick={() => onOpenLesson && onOpenLesson(card.moduleIndex)}
+              className="bg-white border border-[#E3EAE6] rounded-2xl p-5 shadow-sm hover:border-[#009966]/40 hover:shadow-md transition-all cursor-pointer flex items-center justify-between gap-4 min-h-[155px]"
             >
               <div className="flex-1 min-w-0">
                 <h2 className="text-[16px] font-semibold text-[#17211D] leading-snug mb-2">
                   {card.title}
                 </h2>
-                <p className="text-[12.5px] text-[#76837D] leading-relaxed line-clamp-3">
+                <p className="text-[12.5px] text-[#76837D] leading-relaxed">
                   {card.subtitle}
                 </p>
               </div>
 
-              <div className="w-[100px] h-[84px] rounded-xl bg-[#E6F5F0] flex items-center justify-center shrink-0">
-                <IconComponent className="w-9 h-9 text-[#009966]" />
+              <div className="w-[110px] h-[88px] rounded-xl bg-[#E6F5F0] flex items-center justify-center shrink-0">
+                <IconComponent className="w-10 h-10 text-[#009966]" />
               </div>
             </div>
           );

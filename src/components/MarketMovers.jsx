@@ -7,10 +7,14 @@ export const MarketMovers = ({ onBack, onSelectStock }) => {
 
   const getSortedStocks = () => {
     if (activeTab === 'gainers') {
-      return [...MOCK_STOCKS].sort((a, b) => b.changePercent - a.changePercent);
+      return MOCK_STOCKS.filter((s) => s.isPositive && s.changePercent > 0).sort(
+        (a, b) => b.changePercent - a.changePercent
+      );
     }
     if (activeTab === 'losers') {
-      return [...MOCK_STOCKS].sort((a, b) => a.changePercent - b.changePercent);
+      return MOCK_STOCKS.filter((s) => !s.isPositive || s.changePercent < 0).sort(
+        (a, b) => a.changePercent - b.changePercent
+      );
     }
     return MOCK_STOCKS;
   };

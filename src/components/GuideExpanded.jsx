@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TrendingUp, Settings } from 'lucide-react';
+import { ArrowLeft, TrendingUp, Settings } from 'lucide-react';
 
 /**
  * GuideExpanded (Guide Page)
@@ -133,10 +133,22 @@ export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz }) => {
     >
       <div>
         {/* Module Title */}
-        <div className="flex items-center justify-between mb-4">
-          <h1 className="text-[18px] font-semibold text-[#17211D] leading-[20px] tracking-[-0.036px]">
-            {currentModule.title}
-          </h1>
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <div className="flex items-center gap-2.5 min-w-0">
+            {onBack && (
+              <button
+                type="button"
+                onClick={onBack}
+                aria-label="Back to Guide"
+                className="p-1.5 -ml-1.5 rounded-lg text-[#17211D] hover:text-[#009966] cursor-pointer shrink-0"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+            )}
+            <h1 className="text-[18px] font-semibold text-[#17211D] leading-[20px] tracking-[-0.036px] truncate">
+              {currentModule.title}
+            </h1>
+          </div>
           {onOpenSettings && (
             <button
               type="button"
