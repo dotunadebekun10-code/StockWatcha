@@ -27,7 +27,7 @@ export const Home = ({ onSelectStock, onViewAllStocks, onOpenGuide, onOpenMarket
       <div className="bg-gradient-to-r from-[#006B48] to-[#009966] text-white rounded-2xl p-5 mb-6 shadow-md relative overflow-hidden">
         <div className="relative z-10">
           <div className="flex items-center gap-1.5 mb-1.5 text-emerald-100 text-[14px]">
-            <span>Welcome to Stockwatcha</span>
+            <span>Good morning</span>
             <span>👋</span>
           </div>
           <h2 className="text-[20px] font-semibold leading-snug tracking-tight mb-3">

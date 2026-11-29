@@ -1,10 +1,10 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ArrowUp, 
-  ArrowDown, 
-  ChevronLeft, 
-  Bookmark, 
+import {
+  ArrowUp,
+  ArrowDown,
+  ChevronLeft,
+  Bookmark,
   PieChart,
   ShieldAlert,
 } from 'lucide-react';
@@ -54,7 +54,7 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
           </div>
 
           {/* Card 1 (Back card: AIICO Insurance Plc, tilted -11deg) */}
-          <div 
+          <div
             className="absolute w-[330px] sm:w-[351px] bg-white rounded-[13px] p-3.5 shadow-[0px_4.138px_4.138px_0px_rgba(145,158,171,0.06)] border border-[#E3EAE6] -rotate-[11.02deg] -translate-y-8 translate-x-3 transition-transform duration-300"
             data-node-id="1775:6279"
           >
@@ -85,7 +85,7 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
           </div>
 
           {/* Card 2 (Front card: SECURE ELECTRONIC TECHNOLOGY PLC) */}
-          <div 
+          <div
             className="absolute w-[330px] sm:w-[351px] bg-white rounded-[13px] p-3.5 shadow-[0px_9px_14px_-3px_rgba(0,0,0,0.1),0px_3px_5px_-3px_rgba(0,0,0,0.1)] border border-[#E3EAE6] translate-y-12 transition-transform duration-300 z-10"
             data-node-id="1775:6294"
           >
@@ -125,7 +125,7 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
       description: "See revenue, profit, dividends, management and risks in plain language. Tap any term to learn what it means.",
       renderVisual: () => (
         <div className="relative w-full h-[380px] sm:h-[400px] flex items-center justify-center px-4 overflow-hidden">
-          <div 
+          <div
             className="w-full max-w-[348px] bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_9px_16px_-3px_rgba(0,0,0,0.12)] border border-[#E3EAE6] text-left transition-all duration-300"
             data-node-id="1755:2463"
           >
@@ -201,7 +201,7 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
       description: "Add companies to your watchlist and return to them when you’re ready to research further.",
       renderVisual: () => (
         <div className="relative w-full h-[380px] sm:h-[400px] flex items-center justify-center px-4 overflow-hidden">
-          <div 
+          <div
             className="w-full max-w-[348px] bg-white rounded-[20px] p-4 shadow-[0px_9px_16px_-3px_rgba(0,0,0,0.12)] border border-[#E3EAE6] text-left transition-all duration-300"
             data-node-id="1755:2722"
           >
@@ -289,7 +289,7 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
   const current = slides[currentSlide];
 
   return (
-    <div 
+    <div
       className="min-h-screen bg-gradient-to-b from-[#009966] to-[#006B48] flex flex-col items-center justify-between text-white selection:bg-emerald-200 selection:text-emerald-900"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
@@ -300,7 +300,7 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
       {/* Top Section with Sage/Teal curved background container */}
       <div className="w-full max-w-[402px] flex flex-col">
         {/* Curved Header Container */}
-        <div 
+        <div
           className="bg-[#B6CCC7] w-full min-h-[433px] relative rounded-b-[80px] sm:rounded-b-[90px] overflow-hidden flex flex-col shadow-inner"
           data-node-id="1775:6277"
         >
@@ -356,7 +356,7 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
               transition={{ duration: 0.2 }}
               className="flex flex-col items-center"
             >
-              <h1 
+              <h1
                 className="text-[22px] sm:text-[24px] font-extrabold tracking-[-0.7px] leading-tight text-white drop-shadow-[0px_4px_4px_rgba(0,0,0,0.1)] min-h-[58px] flex items-center justify-center"
               >
                 {current.title}
@@ -376,11 +376,10 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
                 type="button"
                 onClick={() => setCurrentSlide(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
-                className={`h-[7px] rounded-[5px] transition-all duration-300 cursor-pointer ${
-                  currentSlide === idx 
-                    ? 'w-[28px] bg-[#F7FAF9]' 
+                className={`h-[7px] rounded-[5px] transition-all duration-300 cursor-pointer ${currentSlide === idx
+                    ? 'w-[28px] bg-[#F7FAF9]'
                     : 'w-[8px] bg-[#F7FAF9]/40 hover:bg-[#F7FAF9]/60'
-                }`}
+                  }`}
               />
             ))}
           </div>

@@ -73,7 +73,7 @@ export const HelpSupport = ({ userName, onBack }) => {
       data-name="Help & Support Page"
     >
       {/* Hero Header Area (Figma node 1663:5406) */}
-      <div className="bg-[#009966] text-white px-6 pt-6 pb-12 rounded-b-[36px] shadow-sm relative">
+      <div className="bg-[#009966] text-white px-6 pt-6 pb-8 rounded-b-[32px] shadow-sm relative">
         <div className="flex items-center justify-between mb-4">
           <button
             type="button"
@@ -99,7 +99,7 @@ export const HelpSupport = ({ userName, onBack }) => {
       </div>
 
       {/* Main Body */}
-      <div className="px-4 sm:px-6 -mt-6">
+      <div className="px-4 sm:px-6 mt-5">
         {/* Contact Support Banner (Figma node 1663:5451) */}
         <div
           onClick={() => setShowLiveChat(true)}
