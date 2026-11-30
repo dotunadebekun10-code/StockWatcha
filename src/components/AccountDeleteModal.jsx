@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Circle, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, Circle, CheckCircle2, Trash2 } from 'lucide-react';
 
 const DELETE_REASONS = [
   "I don't know how to use StockWatcha",
   "I already have an account on StockWatcha",
   "Prefer not to say",
-  "Others (please specify)",
+  "Others(please specify)",
 ];
 
 const pageVariants = {
@@ -15,6 +15,12 @@ const pageVariants = {
   exit: { opacity: 0, x: -40, transition: { duration: 0.2 } },
 };
 
+/**
+ * AccountDeleteModal (Figma nodes 1981:5799 & 1981:6038)
+ * Strictly follows Figma element-for-element, text-for-text:
+ * - Step 1 (1981:5799): "Tell us why you are deleting your account" + 4 exact options + "State your reason" + "Delete Account" CTA
+ * - Step 2 (1981:6038): Trashbin icon, "Delete Account", "You’re about to delete your account \n This action can not be undone once entered", "Delete Account", "Cancel"
+ */
 export default function AccountDeleteModal({ onBack, onDeleteConfirmed }) {
   const [step, setStep] = useState('reason'); // 'reason' | 'confirm'
   const [selectedReason, setSelectedReason] = useState(null);
@@ -38,13 +44,14 @@ export default function AccountDeleteModal({ onBack, onDeleteConfirmed }) {
           <motion.div
             key="reason"
             {...pageVariants}
-            className="flex flex-col flex-1 overflow-y-auto"
+            className="flex flex-col flex-1 overflow-y-auto max-w-[440px] w-full mx-auto"
           >
             {/* Header */}
-            <div className="flex items-center gap-4 px-5 pt-14 pb-4">
+            <div className="flex items-center gap-4 px-5 pt-10 pb-4">
               <button
+                type="button"
                 onClick={onBack}
-                className="p-1 -ml-1 text-[#17211D] hover:opacity-70 transition-opacity"
+                className="p-1 -ml-1 text-[#17211D] hover:opacity-70 transition-opacity cursor-pointer"
                 aria-label="Back"
               >
                 <ArrowLeft size={22} />
@@ -66,9 +73,10 @@ export default function AccountDeleteModal({ onBack, onDeleteConfirmed }) {
                   return (
                     <motion.button
                       key={idx}
+                      type="button"
                       whileTap={{ scale: 0.98 }}
                       onClick={() => setSelectedReason(idx)}
-                      className={`flex items-center gap-4 w-full px-4 py-4 rounded-[11.6px] text-left transition-colors ${
+                      className={`flex items-center gap-4 w-full px-4 py-4 rounded-[11.6px] text-left transition-colors cursor-pointer ${
                         isSelected
                           ? 'bg-[rgba(220,252,231,0.7)]'
                           : 'bg-[rgba(243,244,246,0.8)]'
@@ -91,7 +99,7 @@ export default function AccountDeleteModal({ onBack, onDeleteConfirmed }) {
                   <motion.div
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
-                    className="flex flex-col gap-1"
+                    className="flex flex-col gap-1 mt-1"
                   >
                     <label className="text-[15px] text-[#17211D] font-normal">
                       State your reason
@@ -99,29 +107,28 @@ export default function AccountDeleteModal({ onBack, onDeleteConfirmed }) {
                     <textarea
                       value={customReason}
                       onChange={(e) => setCustomReason(e.target.value)}
-                      placeholder="Tell us more..."
                       rows={4}
-                      className="w-full bg-white rounded-[16px] border border-[#E3EAE6] px-4 py-3 text-[15px] text-[#17211D] placeholder:text-[#76837D] resize-none focus:outline-none focus:ring-2 focus:ring-[#009966]/30"
+                      className="w-full bg-white rounded-[16px] border border-[#E3EAE6] px-4 py-3 text-[15px] text-[#17211D] resize-none focus:outline-none focus:ring-2 focus:ring-[#009966]/30"
                     />
                   </motion.div>
                 )}
               </div>
 
-              {/* Spacer */}
               <div className="flex-1" />
 
               {/* CTA */}
               <motion.button
+                type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={handleContinue}
                 disabled={!canProceed}
-                className={`w-full h-[53px] rounded-[11px] flex items-center justify-center text-[18px] font-medium transition-opacity ${
+                className={`w-full h-[53px] rounded-[11px] flex items-center justify-center text-[18px] font-medium transition-opacity cursor-pointer ${
                   canProceed
                     ? 'bg-[#006B48] text-[#F7FAF9]'
                     : 'bg-[#E3EAE6] text-[#76837D] cursor-not-allowed'
                 }`}
               >
-                Continue
+                Delete Account
               </motion.button>
             </div>
           </motion.div>
@@ -130,70 +137,43 @@ export default function AccountDeleteModal({ onBack, onDeleteConfirmed }) {
         {step === 'confirm' && (
           <motion.div
             key="confirm"
-            {...pageVariants}
-            className="flex flex-col flex-1 overflow-y-auto"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.22 }}
+            className="flex-1 flex items-center justify-center px-5 bg-black/40 backdrop-blur-xs"
+            data-node-id="1981:6038"
+            data-name="Delete Account"
           >
-            {/* Header */}
-            <div className="flex items-center gap-4 px-5 pt-14 pb-4">
-              <button
-                onClick={() => setStep('reason')}
-                className="p-1 -ml-1 text-[#17211D] hover:opacity-70 transition-opacity"
-                aria-label="Back"
-              >
-                <ArrowLeft size={22} />
-              </button>
-            </div>
-
-            <div className="px-5 pb-8 flex-1 flex flex-col gap-8">
-              {/* Warning icon */}
-              <div className="flex flex-col items-center gap-5 pt-6">
-                <div className="w-20 h-20 rounded-full bg-red-50 flex items-center justify-center">
-                  <AlertTriangle size={40} className="text-red-500" />
-                </div>
-                <div className="text-center">
-                  <h1 className="text-[24px] font-semibold text-[#17211D] leading-[33px] mb-3">
-                    Delete Account?
-                  </h1>
-                  <p className="text-[15px] text-[#76837D] leading-[22px]">
-                    This action is permanent and cannot be undone. All your data, watchlists, and progress will be permanently deleted.
-                  </p>
-                </div>
+            <div className="w-full max-w-[360px] bg-white rounded-[20px] p-6 shadow-xl flex flex-col items-center text-center">
+              {/* Trashbin icon */}
+              <div className="w-[61px] h-[61px] rounded-full bg-red-50 flex items-center justify-center mb-6">
+                <Trash2 className="w-7 h-7 text-[#DC2626]" />
               </div>
 
-              {/* What you'll lose */}
-              <div className="bg-red-50 rounded-[16px] p-4 flex flex-col gap-3">
-                <p className="text-[13px] font-semibold text-red-700 uppercase tracking-wide">
-                  You will lose
-                </p>
-                {[
-                  'All your saved watchlists',
-                  'Your learning progress in Guide',
-                  'Personalized stock recommendations',
-                  'Your account history and preferences',
-                ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-2">
-                    <span className="text-red-500 mt-0.5">•</span>
-                    <span className="text-[14px] text-red-700">{item}</span>
-                  </div>
-                ))}
-              </div>
+              <h2 className="text-[20px] font-semibold text-[#17211D] leading-tight mb-3">
+                Delete Account
+              </h2>
+              <p className="text-[14px] text-[#76837D] leading-[22px] mb-7">
+                You’re about to delete your account
+                <br />
+                This action can not be undone once entered
+              </p>
 
-              {/* Spacer */}
-              <div className="flex-1" />
-
-              {/* CTAs */}
-              <div className="flex flex-col gap-3">
+              <div className="w-full flex flex-col gap-3">
                 <motion.button
+                  type="button"
                   whileTap={{ scale: 0.97 }}
                   onClick={handleDelete}
-                  className="w-full h-[53px] rounded-[11px] bg-[#DC2626] flex items-center justify-center text-[18px] font-medium text-white"
+                  className="w-full h-[43px] rounded-[11px] bg-[#DC2626] flex items-center justify-center text-[15px] font-medium text-white cursor-pointer"
                 >
                   Delete Account
                 </motion.button>
                 <motion.button
+                  type="button"
                   whileTap={{ scale: 0.97 }}
-                  onClick={onBack}
-                  className="w-full h-[53px] rounded-[11px] bg-[#E6F5F0] flex items-center justify-center text-[18px] font-medium text-[#006B48]"
+                  onClick={() => setStep('reason')}
+                  className="w-full h-[45px] rounded-[11px] bg-[#E6F5F0] flex items-center justify-center text-[15px] font-medium text-[#006B48] cursor-pointer"
                 >
                   Cancel
                 </motion.button>

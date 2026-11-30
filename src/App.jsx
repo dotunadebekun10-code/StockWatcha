@@ -43,6 +43,9 @@ import HomeDarkMode from './components/HomeDarkMode';
 import StocksIntermediate from './components/StocksIntermediate';
 import GuideExpanded from './components/GuideExpanded';
 import GuideQuizModal from './components/GuideQuizModal';
+import AccountDeleteModal from './components/AccountDeleteModal';
+import HelpArticle from './components/HelpArticle';
+import NewsEmptyState from './components/NewsEmptyState';
 import Navigation from './components/Navigation';
 
 import { MOCK_STOCKS } from './data/mockStocks';
@@ -78,6 +81,9 @@ function App() {
   const [showExperienceLevel, setShowExperienceLevel] = useState(false);
   const [showGuideQuiz, setShowGuideQuiz] = useState(false);
   const [showGuideLesson, setShowGuideLesson] = useState(false);
+  const [showAccountDelete, setShowAccountDelete] = useState(false);
+  const [showHelpArticle, setShowHelpArticle] = useState(false);
+  const [showNewsEmpty, setShowNewsEmpty] = useState(false);
 
   // App Theme State
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -351,6 +357,7 @@ function App() {
             onBack={() => setShowAccountDetails(false)}
             onSignOut={handleSignOut}
             onOpenUpdatePassword={() => { setShowAccountDetails(false); setShowUpdatePassword(true); }}
+            onOpenDeleteAccount={() => { setShowAccountDetails(false); setShowAccountDelete(true); }}
           />
         )}
 
@@ -444,6 +451,42 @@ function App() {
           />
         )}
 
+        {/* Overlay: Account Delete Modal (Figma 1981:5799 & 1981:6038) */}
+        {showAccountDelete && (
+          <AccountDeleteModal
+            key="account-delete"
+            onBack={() => setShowAccountDelete(false)}
+            onDeleteConfirmed={() => {
+              setShowAccountDelete(false);
+              handleSignOut();
+            }}
+          />
+        )}
+
+        {/* Overlay: Help Article (Figma 1734:20641) */}
+        {showHelpArticle && (
+          <HelpArticle
+            key="help-article"
+            onBack={() => setShowHelpArticle(false)}
+            onOpenLiveChat={() => {
+              setShowHelpArticle(false);
+              setShowLiveChat(true);
+            }}
+          />
+        )}
+
+        {/* Overlay: News Empty State (Figma 1734:23253) */}
+        {showNewsEmpty && (
+          <NewsEmptyState
+            key="news-empty"
+            onBack={() => setShowNewsEmpty(false)}
+            onRefresh={() => {
+              setShowNewsEmpty(false);
+              setShowNewsList(true);
+            }}
+          />
+        )}
+
         {/* Main Tab Content */}
         {!selectedStock &&
           !showMarketMovers &&
@@ -465,7 +508,10 @@ function App() {
           !showLiveChat &&
           !showExperienceLevel &&
           !showGuideQuiz &&
-          !showGuideLesson && (
+          !showGuideLesson &&
+          !showAccountDelete &&
+          !showHelpArticle &&
+          !showNewsEmpty && (
             <motion.div
               key={activeTab}
               initial={{ opacity: 0, y: 10 }}
@@ -620,7 +666,10 @@ function App() {
         !showLiveChat &&
         !showExperienceLevel &&
         !showGuideQuiz &&
-        !showGuideLesson && (
+        !showGuideLesson &&
+        !showAccountDelete &&
+        !showHelpArticle &&
+        !showNewsEmpty && (
           <Navigation
             activeTab={activeTab}
             onTabChange={(tab) => {

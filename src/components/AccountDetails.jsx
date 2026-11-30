@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ChevronRight, Check, AlertTriangle, KeyRound } from 'lucide-react';
 
-export const AccountDetails = ({ userEmail, onBack, onSignOut }) => {
+export const AccountDetails = ({ userEmail, onBack, onSignOut, onOpenDeleteAccount }) => {
   const [showDeleteFlow, setShowDeleteFlow] = useState(false);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [selectedReason, setSelectedReason] = useState(null);
@@ -107,7 +107,7 @@ export const AccountDetails = ({ userEmail, onBack, onSignOut }) => {
               <div className="bg-white border border-red-100 rounded-2xl shadow-sm overflow-hidden">
                 <button
                   type="button"
-                  onClick={() => setShowDeleteFlow(true)}
+                  onClick={() => (onOpenDeleteAccount ? onOpenDeleteAccount() : setShowDeleteFlow(true))}
                   className="w-full p-4 sm:p-4.5 flex items-center justify-between hover:bg-red-50/50 transition-colors text-left cursor-pointer"
                 >
                   <span className="text-[14.5px] font-semibold text-[#DC2626]">
