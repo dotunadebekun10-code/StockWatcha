@@ -123,6 +123,56 @@ export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz }) => {
         },
       ],
     },
+    {
+      id: 5,
+      title: 'The Basics of Risk and Reward',
+      pages: [
+        {
+          heading: 'What does investment risk mean?',
+          paragraphs: [
+            'Investment risk is the possibility that an investment will not perform as expected, including the possibility of losing some or all of the money invested. When you own shares, the company may perform worse than expected, its industry may face challenges, or the wider market may decline. Any of these can affect the share price.',
+          ],
+        },
+        {
+          heading: 'What is the relationship between risk and reward?',
+          paragraphs: [
+            'Investors often consider the potential return of an investment alongside the risks involved. An investment that promises unusually high returns with little or no risk deserves careful scrutiny. Potential reward does not guarantee an actual return. Even a company with a strong business can experience a falling share price.',
+          ],
+        },
+        {
+          heading: 'What should you remember?',
+          paragraphs: [
+            'Before evaluating an investment, consider what could go wrong as well as what could go right. Understand the risks you are taking and avoid treating high potential returns as certain outcomes.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 6,
+      title: 'Order Books & Market Orders',
+      pages: [
+        {
+          heading: 'Market orders vs. Limit orders',
+          paragraphs: [
+            'A market order buys or sells immediately at the best available current price on the NGX.',
+            'A limit order lets you set the maximum price you are willing to pay or the minimum price you are willing to accept.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 7,
+      title: 'Sector Analysis on the NGX',
+      pages: [
+        {
+          heading: 'Comparing industries',
+          paragraphs: [
+            'Different sectors respond differently to economic cycles. Banks benefit from higher interest margins, while consumer goods companies depend on household purchasing power.',
+            'Comparing companies within the same sector gives you a clearer picture of relative value.',
+          ],
+        },
+      ],
+    },
   ];
 
   const currentModule = modules[activeModuleIndex];

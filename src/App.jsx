@@ -46,6 +46,9 @@ import GuideQuizModal from './components/GuideQuizModal';
 import AccountDeleteModal from './components/AccountDeleteModal';
 import HelpArticle from './components/HelpArticle';
 import NewsEmptyState from './components/NewsEmptyState';
+import MarketIntelligence from './components/MarketIntelligence';
+import SectorBrowser from './components/SectorBrowser';
+import Notifications from './components/Notifications';
 import Navigation from './components/Navigation';
 
 import { MOCK_STOCKS } from './data/mockStocks';
@@ -84,6 +87,9 @@ function App() {
   const [showAccountDelete, setShowAccountDelete] = useState(false);
   const [showHelpArticle, setShowHelpArticle] = useState(false);
   const [showNewsEmpty, setShowNewsEmpty] = useState(false);
+  const [showMarketIntelligence, setShowMarketIntelligence] = useState(false);
+  const [showSectorBrowser, setShowSectorBrowser] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
 
   // App Theme State
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -487,6 +493,38 @@ function App() {
           />
         )}
 
+        {/* Overlay: Market Intelligence */}
+        {showMarketIntelligence && (
+          <MarketIntelligence
+            key="market-intelligence"
+            onBack={() => setShowMarketIntelligence(false)}
+            onOpenNews={() => {
+              setShowMarketIntelligence(false);
+              setShowNewsList(true);
+            }}
+          />
+        )}
+
+        {/* Overlay: NGX Sector Browser */}
+        {showSectorBrowser && (
+          <SectorBrowser
+            key="sector-browser"
+            onBack={() => setShowSectorBrowser(false)}
+            onSelectStock={(stock) => {
+              setShowSectorBrowser(false);
+              setSelectedStock(stock);
+            }}
+          />
+        )}
+
+        {/* Overlay: Notifications */}
+        {showNotifications && (
+          <Notifications
+            key="notifications"
+            onBack={() => setShowNotifications(false)}
+          />
+        )}
+
         {/* Main Tab Content */}
         {!selectedStock &&
           !showMarketMovers &&
@@ -511,7 +549,10 @@ function App() {
           !showGuideLesson &&
           !showAccountDelete &&
           !showHelpArticle &&
-          !showNewsEmpty && (
+          !showNewsEmpty &&
+          !showMarketIntelligence &&
+          !showSectorBrowser &&
+          !showNotifications && (
             <motion.div
               key={activeTab}
               initial={{ opacity: 0, y: 10 }}
@@ -669,7 +710,10 @@ function App() {
         !showGuideLesson &&
         !showAccountDelete &&
         !showHelpArticle &&
-        !showNewsEmpty && (
+        !showNewsEmpty &&
+        !showMarketIntelligence &&
+        !showSectorBrowser &&
+        !showNotifications && (
           <Navigation
             activeTab={activeTab}
             onTabChange={(tab) => {
