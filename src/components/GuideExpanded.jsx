@@ -173,6 +173,24 @@ export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz }) => {
         },
       ],
     },
+    {
+      id: 8,
+      title: 'Building a Diversified NGX Portfolio',
+      pages: [
+        {
+          heading: 'Why diversification matters',
+          paragraphs: [
+            'Holding shares across multiple NGX sectors—such as Banking, Industrials, Telecoms, and Consumer Goods—helps smooth out returns when one sector faces headwinds.',
+          ],
+        },
+        {
+          heading: 'Reviewing your watchlist regularly',
+          paragraphs: [
+            'Keep track of earnings releases, dividend announcements, and macro shifts so your research stays up to date.',
+          ],
+        },
+      ],
+    },
   ];
 
   const currentModule = modules[activeModuleIndex];
