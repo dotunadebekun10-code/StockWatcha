@@ -39,9 +39,6 @@ export const MarketMovers = ({ onBack, onSelectStock }) => {
           <h1 className="text-[20px] font-bold text-[#17211D] tracking-tight">
             Market Movers
           </h1>
-          <p className="text-[13px] text-[#76837D]">
-            Nigerian Exchange (NGX) daily activity
-          </p>
         </div>
       </div>
 

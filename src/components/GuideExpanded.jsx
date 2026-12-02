@@ -96,6 +96,33 @@ export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz }) => {
         },
       ],
     },
+    {
+      id: 4,
+      title: 'Understanding Dividends',
+      pages: [
+        {
+          heading: 'What is a dividend?',
+          paragraphs: [
+            'A dividend is a portion of a company’s profits distributed to its shareholders, usually paid in cash on an interim or final basis.',
+            'On the Nigerian Exchange (NGX), established companies like GTCO, Zenith Bank, and Dangote Cement are known for regular dividend payouts.',
+          ],
+        },
+        {
+          heading: 'Dividend yield and payout ratio',
+          paragraphs: [
+            'Dividend yield shows the annual dividend as a percentage of the current share price.',
+            'Checking the payout ratio helps you see whether the company earns enough profit to comfortably sustain its dividend.',
+          ],
+        },
+        {
+          heading: 'What should you remember?',
+          paragraphs: [
+            'Dividends are one possible benefit of share ownership, not a guaranteed income stream.',
+            'Understand how the payment works and investigate whether it is sustainable before drawing conclusions.',
+          ],
+        },
+      ],
+    },
   ];
 
   const currentModule = modules[activeModuleIndex];
@@ -231,7 +258,7 @@ export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz }) => {
         >
           <span className="text-[#33AD82] text-[14.5px] font-semibold leading-[15px]">
             {currentPage === totalPages && activeModuleIndex === modules.length - 1
-              ? 'Take Quiz'
+              ? 'Test your knowledge'
               : 'Next Page'}
           </span>
         </button>
