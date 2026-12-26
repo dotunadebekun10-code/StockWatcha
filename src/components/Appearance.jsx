@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Moon, Sun, Monitor, Smartphone, Check } from 'lucide-react';
 
@@ -6,12 +6,18 @@ import { ArrowLeft, Moon, Sun, Monitor, Smartphone, Check } from 'lucide-react';
  * Appearance — Figma: Preferences / Appearance sub-page
  * Lets users choose theme (Light / Dark / System) and text size.
  */
-export const Appearance = ({ onBack, isDarkMode, onToggleDarkMode }) => {
-  const [selectedTheme, setSelectedTheme] = useState(
-    isDarkMode ? 'dark' : 'light'
-  );
-  const [textSize, setTextSize] = useState('medium'); // 'small' | 'medium' | 'large'
-  const [compactMode, setCompactMode] = useState(false);
+export const Appearance = ({
+  onBack,
+  isDarkMode,
+  onToggleDarkMode,
+  followSystem,
+  onToggleFollowSystem,
+  textSize,
+  onChangeTextSize,
+  compactMode,
+  onToggleCompactMode,
+}) => {
+  const selectedTheme = followSystem ? 'system' : isDarkMode ? 'dark' : 'light';
 
   const themes = [
     {
@@ -41,10 +47,8 @@ export const Appearance = ({ onBack, isDarkMode, onToggleDarkMode }) => {
   ];
 
   const handleThemeSelect = (id) => {
-    setSelectedTheme(id);
-    if (onToggleDarkMode) {
-      onToggleDarkMode(id === 'dark');
-    }
+    if (id === 'system') onToggleFollowSystem?.(true);
+    else onToggleDarkMode?.(id === 'dark');
   };
 
   return (
@@ -134,7 +138,7 @@ export const Appearance = ({ onBack, isDarkMode, onToggleDarkMode }) => {
             {textSizes.map((s, i) => (
               <button
                 key={s.id}
-                onClick={() => setTextSize(s.id)}
+                onClick={() => onChangeTextSize?.(s.id)}
                 className={`w-full flex items-center justify-between px-4 py-3.5 cursor-pointer transition-colors hover:bg-[#F7FAF9] ${
                   i < textSizes.length - 1 ? 'border-b border-[#F0F4F2]' : ''
                 }`}
@@ -171,7 +175,7 @@ export const Appearance = ({ onBack, isDarkMode, onToggleDarkMode }) => {
               </div>
               <motion.button
                 type="button"
-                onClick={() => setCompactMode((v) => !v)}
+                onClick={() => onToggleCompactMode?.(!compactMode)}
                 className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer flex-shrink-0 ${
                   compactMode ? 'bg-[#009966]' : 'bg-[#D1D9D6]'
                 }`}

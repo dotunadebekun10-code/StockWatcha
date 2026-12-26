@@ -7,7 +7,8 @@ import { ArrowLeft, BookOpen, Zap, RotateCcw, Trophy, ChevronRight, Check } from
  * Guide learning path configuration screen.
  * Users can switch between Beginner / Intermediate and configure quiz settings.
  */
-export const GuideSettings = ({ onBack, initialLevel = 'beginner', onSave }) => {
+export const GuideSettings = ({ onBack, initialLevel = 'beginner', onSave, onResetProgress }) => {
+  const [progressReset, setProgressReset] = useState(false);
   const [selectedLevel, setSelectedLevel] = useState(initialLevel);
   const [dailyGoal, setDailyGoal] = useState(2); // lessons per day
   const [quizEnabled, setQuizEnabled] = useState(true);
@@ -226,7 +227,10 @@ export const GuideSettings = ({ onBack, initialLevel = 'beginner', onSave }) => 
         {/* Reset progress */}
         <button
           className="flex items-center justify-between w-full bg-white border border-[#E3EAE6] rounded-2xl px-4 py-4 cursor-pointer hover:border-red-300 transition-colors group"
-          onClick={() => {}}
+          onClick={() => {
+            onResetProgress?.();
+            setProgressReset(true);
+          }}
         >
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-[#FEF2F2] flex items-center justify-center">
@@ -234,7 +238,7 @@ export const GuideSettings = ({ onBack, initialLevel = 'beginner', onSave }) => 
             </div>
             <div className="text-left">
               <p className="text-[14px] font-semibold text-[#17211D] group-hover:text-red-500 transition-colors">Reset Learning Progress</p>
-              <p className="text-[12px] text-[#76837D]">Start your learning journey over</p>
+              <p className="text-[12px] text-[#76837D]">{progressReset ? 'Progress cleared' : 'Start your learning journey over'}</p>
             </div>
           </div>
           <ChevronRight className="w-4 h-4 text-[#C9D3CE]" />

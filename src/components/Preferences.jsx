@@ -2,15 +2,12 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 
-export const Preferences = ({ onBack, isDarkMode, onToggleDarkMode }) => {
-  const [followSystem, setFollowSystem] = useState(true);
-  const [darkMode, setDarkMode] = useState(isDarkMode || false);
+export const Preferences = ({ onBack, isDarkMode, onToggleDarkMode, followSystem, onToggleFollowSystem }) => {
+  const darkMode = isDarkMode;
   const [companyAlerts, setCompanyAlerts] = useState(true);
 
   const handleToggleDark = () => {
-    const next = !darkMode;
-    setDarkMode(next);
-    if (onToggleDarkMode) onToggleDarkMode(next);
+    if (onToggleDarkMode) onToggleDarkMode(!darkMode);
   };
 
   return (
@@ -54,7 +51,7 @@ export const Preferences = ({ onBack, isDarkMode, onToggleDarkMode }) => {
             type="button"
             role="switch"
             aria-checked={followSystem}
-            onClick={() => setFollowSystem(!followSystem)}
+            onClick={() => onToggleFollowSystem?.(!followSystem)}
             className={`w-12 h-7 rounded-full p-0.5 transition-colors duration-200 ease-in-out cursor-pointer relative shrink-0 ${
               followSystem ? 'bg-[#009966]' : 'bg-[#E3EAE6]'
             }`}

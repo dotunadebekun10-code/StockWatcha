@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, TrendingUp, Settings } from 'lucide-react';
 
@@ -10,7 +10,7 @@ import { ArrowLeft, TrendingUp, Settings } from 'lucide-react';
  * - Lesson heading (17px SemiBold #17211D) & body (14px Regular #414D48)
  * - Bottom pagination: Previous Page | Page X/Y (#EFF6FF / #2B7FFF) | Next Page (#E6F5F0 / #33AD82)
  */
-export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz, initialModule = 0 }) => {
+export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz, initialModule = 0, onCompleteLesson }) => {
   const [activeModuleIndex, setActiveModuleIndex] = useState(initialModule);
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -196,6 +196,11 @@ export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz, initialModul
   const currentModule = modules[activeModuleIndex];
   const totalPages = currentModule.pages.length;
   const activePageData = currentModule.pages[currentPage - 1];
+
+  // A lesson counts as complete once its last page is shown
+  useEffect(() => {
+    if (currentPage === totalPages) onCompleteLesson?.(activeModuleIndex);
+  }, [activeModuleIndex, currentPage]);
 
   const handlePrev = () => {
     if (currentPage > 1) {

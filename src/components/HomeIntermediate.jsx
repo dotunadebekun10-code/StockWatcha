@@ -37,7 +37,8 @@ export const HomeIntermediate = ({
   onViewAllStocks,
   onOpenGuide,
   onOpenMarketMovers,
-  onOpenNotifications
+  onOpenNotifications,
+  completedCount = 0
 }) => {
   return (
     <motion.div
@@ -76,7 +77,7 @@ export const HomeIntermediate = ({
             Your Path
           </span>
           <span className="text-[11px] font-bold bg-white/20 px-2 py-0.5 rounded-full">
-            Lesson 2 of 8
+            {completedCount} of 8 lessons
           </span>
         </div>
         <h2 className="text-[17px] font-bold leading-tight">
@@ -90,7 +91,7 @@ export const HomeIntermediate = ({
         <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
           <div className="flex-1 mr-4">
             <div className="w-full h-1.5 bg-white/25 rounded-full overflow-hidden">
-              <div className="w-[35%] h-full bg-white rounded-full" />
+              <div className="h-full bg-white rounded-full" style={{ width: `${(completedCount / 8) * 100}%` }} />
             </div>
           </div>
           <button

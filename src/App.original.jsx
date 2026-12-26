@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Screens & Components
@@ -102,6 +102,16 @@ function App() {
   const chooseLevel = (level) =>
     setUserExperienceLevel(level === 'intermediate' || level === 'advanced' ? 'intermediate' : 'beginner');
 
+  // Lessons the user has finished (lesson positions in the reader)
+  const [completedLessons, setCompletedLessons] = useState([]);
+  const completeLesson = (index) =>
+    setCompletedLessons((prev) => (prev.includes(index) ? prev : [...prev, index]));
+
+  // Display settings
+  const [followSystem, setFollowSystem] = useState(false);
+  const [textSize, setTextSize] = useState('medium');
+  const [compactMode, setCompactMode] = useState(false);
+
   // App Theme State
   const [isDarkMode, setIsDarkMode] = useState(false);
 
@@ -159,6 +169,10 @@ function App() {
     setUserExperienceLevel('beginner');
     setWatchlist([MOCK_STOCKS[0], MOCK_STOCKS[2]]);
     handleToggleDarkMode(false);
+    setFollowSystem(false);
+    setTextSize('medium');
+    setCompactMode(false);
+    setCompletedLessons([]);
     setCurrentScreen('onboarding');
   };
 
@@ -170,6 +184,26 @@ function App() {
       document.documentElement.classList.remove('dark');
     }
   };
+
+  // A theme picked by hand switches "follow system" off
+  const chooseDarkMode = (enabled) => {
+    setFollowSystem(false);
+    handleToggleDarkMode(enabled);
+  };
+
+  useEffect(() => {
+    if (!followSystem) return undefined;
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => handleToggleDarkMode(query.matches);
+    apply();
+    query.addEventListener('change', apply);
+    return () => query.removeEventListener('change', apply);
+  }, [followSystem]);
+
+  useEffect(() => {
+    document.body.style.zoom = { small: 0.9, medium: 1, large: 1.1 }[textSize];
+    document.documentElement.classList.toggle('compact', compactMode);
+  }, [textSize, compactMode]);
 
   // Helper page transition configuration
   const pageVariants = {
@@ -365,7 +399,13 @@ function App() {
             key="appearance"
             onBack={() => setShowAppearance(false)}
             isDarkMode={isDarkMode}
-            onToggleDarkMode={handleToggleDarkMode}
+            onToggleDarkMode={chooseDarkMode}
+            followSystem={followSystem}
+            onToggleFollowSystem={setFollowSystem}
+            textSize={textSize}
+            onChangeTextSize={setTextSize}
+            compactMode={compactMode}
+            onToggleCompactMode={setCompactMode}
           />
         )}
 
@@ -375,7 +415,9 @@ function App() {
             key="preferences"
             onBack={() => setShowPreferences(false)}
             isDarkMode={isDarkMode}
-            onToggleDarkMode={handleToggleDarkMode}
+            onToggleDarkMode={chooseDarkMode}
+            followSystem={followSystem}
+            onToggleFollowSystem={setFollowSystem}
             onOpenAppearance={() => { setShowPreferences(false); setShowAppearance(true); }}
           />
         )}
@@ -408,6 +450,7 @@ function App() {
             initialLevel={userExperienceLevel}
             onBack={() => setShowGuideSettings(false)}
             onSave={({ level }) => chooseLevel(level)}
+            onResetProgress={() => setCompletedLessons([])}
           />
         )}
 
@@ -486,6 +529,7 @@ function App() {
           <GuideExpanded
             key="guide-lesson"
             initialModule={lessonIndex}
+            onCompleteLesson={completeLesson}
             onBack={() => setShowGuideLesson(false)}
             onOpenSettings={() => setShowGuideSettings(true)}
             onOpenQuiz={() => {
@@ -619,10 +663,11 @@ function App() {
                     onOpenGuide={() => setActiveTab('guide')}
                     onOpenMarketMovers={() => setShowMarketMovers(true)}
                     onOpenNews={() => setShowNewsList(true)}
-                    onToggleTheme={() => handleToggleDarkMode(false)}
+                    onToggleTheme={() => chooseDarkMode(false)}
                   />
                 ) : userExperienceLevel === 'intermediate' ? (
                   <HomeIntermediate
+                    completedCount={completedLessons.length}
                     userName={currentUser ? currentUser.split('@')[0] : 'Investor'}
                     onSelectStock={handleSelectStock}
                     onOpenIntermediateMTN={() => setShowIntermediateDetail(true)}
@@ -717,6 +762,7 @@ function App() {
 
               {activeTab === 'profile' && (
                 <Profile
+                  completedCount={completedLessons.length}
                   userEmail={currentUser}
                   userLevel={userExperienceLevel === 'intermediate' ? 'Intermediate' : 'Beginner'}
                   onSignOut={handleSignOut}

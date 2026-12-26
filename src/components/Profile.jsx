@@ -32,6 +32,7 @@ export const Profile = ({
   onOpenExperienceLevel,
   onOpenAbout,
   onContinueLesson,
+  completedCount = 0,
 }) => {
   const displayName = userEmail ? userEmail.split('@')[0] : 'Investor';
   const displayEmail = userEmail || 'investor@stockwatcha.com';
@@ -108,7 +109,7 @@ export const Profile = ({
               Your learning progress
             </h2>
             <p className="text-[12.5px] text-[#76837D] mt-0.5">
-              3 of 6 lessons complete
+              {completedCount} of 8 lessons complete
             </p>
           </div>
           <span className="text-[12px] font-semibold text-[#009966] bg-[#E6F5F0] px-2.5 py-0.5 rounded-full">
@@ -118,7 +119,7 @@ export const Profile = ({
 
         {/* Progress Bar */}
         <div className="w-full h-[9px] bg-[#EBF0EE] rounded-full overflow-hidden mb-5">
-          <div className="h-full w-1/2 bg-[#009966] rounded-full" />
+          <div className="h-full bg-[#009966] rounded-full" style={{ width: `${(completedCount / 8) * 100}%` }} />
         </div>
 
         {/* Continue Button */}
@@ -127,7 +128,7 @@ export const Profile = ({
           onClick={onContinueLesson}
           className="w-full h-[40px] bg-[#009966] hover:bg-[#008055] text-white text-[13.5px] font-semibold rounded-xl transition-colors cursor-pointer mb-3"
         >
-          Continue: Understanding Dividends
+          Continue learning
         </button>
 
         {/* Change learning path */}
