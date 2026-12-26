@@ -8,7 +8,7 @@ import { MOCK_STOCKS } from '../data/mockStocks';
  * Dedicated NGX Sector Browser view for exploring listed equities grouped by sector.
  */
 export const SectorBrowser = ({ onBack, onSelectStock }) => {
-  const sectors = ['Banking', 'Industrials', 'Telecommunications', 'Consumer Goods', 'Energy'];
+  const sectors = ['Banking', 'Industrials', 'Telecommunications', 'Consumer Goods', 'Energy', 'Insurance'];
   const [selectedSector, setSelectedSector] = useState('Banking');
 
   const sectorStocks = MOCK_STOCKS.filter((stock) =>

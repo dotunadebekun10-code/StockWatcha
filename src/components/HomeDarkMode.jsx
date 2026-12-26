@@ -60,16 +60,16 @@ export const HomeDarkMode = ({
       symbol: 'DANGCEM',
       name: 'Dangote Cement Plc',
       sector: 'Industrials',
-      price: '₦675.00',
-      change: '+2.27%',
+      price: '₦652.50',
+      change: '+1.30%',
       isPositive: true
     },
     {
       symbol: 'GTCO',
       name: 'Guaranty Trust Holding Co',
       sector: 'Banking',
-      price: '₦52.50',
-      change: '+1.15%',
+      price: '₦44.10',
+      change: '+1.13%',
       isPositive: true
     }
   ];

@@ -45,14 +45,14 @@ export const Guide = ({ onOpenLesson, onOpenSettings, onSwitchToIntermediate }) 
       icon: BarChart3,
     },
     {
-      moduleIndex: 0,
+      moduleIndex: 3,
       title: 'Understanding Dividends',
       subtitle:
         'Find out how dividends work, how they’re calculated and why they aren’t guaranteed.',
       icon: Coins,
     },
     {
-      moduleIndex: 1,
+      moduleIndex: 4,
       title: 'The Basics of Risk and Reward in Investing',
       subtitle: 'Investing is all about balancing risk and reward',
       icon: ShieldCheck,

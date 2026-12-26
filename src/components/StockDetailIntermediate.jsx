@@ -31,12 +31,12 @@ export const StockDetailIntermediate = ({
     symbol: 'MTNN',
     name: 'MTN Nigeria Communications Plc',
     price: 420.0,
-    change: 11.45,
+    change: 11.40,
     changePercent: 2.80,
-    marketCap: '₦4.15 Trillion',
+    marketCap: '₦8.7 Trillion',
     eps: '₦31.15',
-    peRatio: 13.45,
-    dividendYield: '5.2%',
+    peRatio: 12.4,
+    dividendYield: '5.8%',
     beta: 0.88,
     exchange: 'NGX'
   }, 
@@ -189,15 +189,15 @@ export const StockDetailIntermediate = ({
               <div className="space-y-3">
                 <div className="flex justify-between items-center text-[12px]">
                   <span className="text-[#76837D]">52-Week Range</span>
-                  <span className="font-semibold text-[#17211D]">₦240.00 – ₦455.00</span>
+                  <span className="font-semibold text-[#17211D]">₦320.00 – ₦510.00</span>
                 </div>
                 <div className="w-full h-2 rounded-full bg-[#E3EAE6] relative">
-                  <div className="absolute top-0 bottom-0 left-0 bg-[#009966] rounded-full" style={{ width: '82%' }} />
+                  <div className="absolute top-0 bottom-0 left-0 bg-[#009966] rounded-full" style={{ width: '53%' }} />
                 </div>
                 <div className="flex justify-between text-[11px] text-[#76837D]">
-                  <span>₦240.00 (Low)</span>
+                  <span>₦320.00 (Low)</span>
                   <span className="font-bold text-[#17211D]">₦420.00</span>
-                  <span>₦455.00 (High)</span>
+                  <span>₦510.00 (High)</span>
                 </div>
               </div>
             </div>
@@ -251,15 +251,17 @@ export const StockDetailIntermediate = ({
         )}
 
         {/* Primary Action Button: "View Full Financials" (Figma 1076:1096) */}
+        {activeTab !== 'financials' && (
         <motion.button
           type="button"
           whileTap={{ scale: 0.98 }}
-          onClick={() => onViewFullFinancials && onViewFullFinancials(stock)}
+          onClick={() => setActiveTab('financials')}
           className="w-full bg-[#006B48] text-white py-4 rounded-2xl text-[15px] font-semibold flex items-center justify-center gap-2 shadow-sm hover:bg-[#005A3C] transition-colors cursor-pointer"
         >
           <BarChart3 className="w-4 h-4" />
           <span>View Full Financials</span>
         </motion.button>
+        )}
       </div>
     </motion.div>
   );

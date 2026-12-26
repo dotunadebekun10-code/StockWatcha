@@ -24,7 +24,7 @@ export const GuideIntermediate = ({
 }) => {
   const intermediateCards = [
     {
-      moduleIndex: 0,
+      moduleIndex: 2,
       title: 'Reading Financial Statements',
       subtitle:
         'Explore the income statement, balance sheet and cash flow statement to assess a company’s financial position.',
@@ -45,7 +45,7 @@ export const GuideIntermediate = ({
       icon: Scale,
     },
     {
-      moduleIndex: 0,
+      moduleIndex: 3,
       title: 'Analysing Dividends and Sustainability',
       subtitle:
         'Assess dividend yields, earnings and cash flow to understand whether dividend payments may be sustainable.',
@@ -59,7 +59,7 @@ export const GuideIntermediate = ({
       icon: ShieldCheck,
     },
     {
-      moduleIndex: 2,
+      moduleIndex: 6,
       title: 'Comparing Companies and Evaluating Risk',
       subtitle:
         'Compare businesses using consistent financial measures while accounting for their risks and differences.',

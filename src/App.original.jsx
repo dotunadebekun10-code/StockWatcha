@@ -51,7 +51,7 @@ import SectorBrowser from './components/SectorBrowser';
 import Notifications from './components/Notifications';
 import Navigation from './components/Navigation';
 
-import { MOCK_STOCKS } from './data/mockStocks';
+import { MOCK_STOCKS, toStock } from './data/mockStocks';
 
 function App() {
   // Authentication & Flow state: 'splash' | 'onboarding' | 'signin' | 'signup' | 'forgot' | 'experience' | 'welcome' | 'app'
@@ -91,6 +91,17 @@ function App() {
   const [showSectorBrowser, setShowSectorBrowser] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
 
+  // Legal page opened from Sign Up: null | 'terms' | 'privacy'
+  const [authLegal, setAuthLegal] = useState(null);
+
+  // The article and lesson the user tapped
+  const [selectedArticle, setSelectedArticle] = useState(null);
+  const [lessonIndex, setLessonIndex] = useState(0);
+
+  // Only two tracks exist, so 'advanced' uses the intermediate screens
+  const chooseLevel = (level) =>
+    setUserExperienceLevel(level === 'intermediate' || level === 'advanced' ? 'intermediate' : 'beginner');
+
   // App Theme State
   const [isDarkMode, setIsDarkMode] = useState(false);
 
@@ -102,7 +113,8 @@ function App() {
     if (exists) {
       setWatchlist(watchlist.filter((s) => s.symbol !== stock.symbol));
     } else {
-      setWatchlist([...watchlist, stock]);
+      // Save a complete record so every screen can display it
+      setWatchlist([...watchlist, toStock(stock)]);
     }
   };
 
@@ -111,7 +123,7 @@ function App() {
   };
 
   const handleSelectStock = (stock) => {
-    setSelectedStock(stock);
+    setSelectedStock(toStock(stock));
   };
 
   const handleSignOut = () => {
@@ -134,6 +146,19 @@ function App() {
     setShowCompanyDetails(false);
     setShowLiveChat(false);
     setShowIntermediateDetail(false);
+    setShowExperienceLevel(false);
+    setShowGuideQuiz(false);
+    setShowGuideLesson(false);
+    setShowAccountDelete(false);
+    setShowHelpArticle(false);
+    setShowNewsEmpty(false);
+    setShowMarketIntelligence(false);
+    setShowSectorBrowser(false);
+    setShowNotifications(false);
+    setActiveTab('home');
+    setUserExperienceLevel('beginner');
+    setWatchlist([MOCK_STOCKS[0], MOCK_STOCKS[2]]);
+    handleToggleDarkMode(false);
     setCurrentScreen('onboarding');
   };
 
@@ -202,6 +227,7 @@ function App() {
           {currentScreen === 'signup' && (
             <motion.div key="signup" {...pageVariants}>
               <SignUp
+                onOpenLegal={setAuthLegal}
                 onBack={() => setCurrentScreen('onboarding')}
                 onNavigateToSignIn={() => setCurrentScreen('signin')}
                 onGoogleSignUp={() => {
@@ -230,7 +256,7 @@ function App() {
               <Experience
                 onSkip={() => setCurrentScreen('welcome')}
                 onContinue={(level) => {
-                  setUserExperienceLevel(level || 'beginner');
+                  chooseLevel(level);
                   setCurrentScreen('welcome');
                 }}
               />
@@ -249,6 +275,13 @@ function App() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Shown on top of Sign Up so typed details are kept */}
+        {authLegal && (
+          <div className="fixed inset-0 z-50 overflow-y-auto bg-[#F7FAF9]">
+            <Legal initialTab={authLegal} onBack={() => setAuthLegal(null)} />
+          </div>
+        )}
       </div>
     );
   }
@@ -287,7 +320,8 @@ function App() {
           <NewsListPage
             key="news-list"
             onBack={() => setShowNewsList(false)}
-            onSelectArticle={() => {
+            onSelectArticle={(article) => {
+              setSelectedArticle(article);
               setShowNewsList(false);
               setShowNewsDetail(true);
             }}
@@ -296,7 +330,7 @@ function App() {
 
         {/* Overlay: News Detail */}
         {!selectedStock && !showMarketMovers && !showNewsList && showNewsDetail && (
-          <NewsDetail key="news-detail" onBack={() => setShowNewsDetail(false)} />
+          <NewsDetail key="news-detail" article={selectedArticle} onBack={() => setShowNewsDetail(false)} />
         )}
 
         {/* Overlay: Legal Information hub */}
@@ -373,7 +407,7 @@ function App() {
             key="guide-settings"
             initialLevel={userExperienceLevel}
             onBack={() => setShowGuideSettings(false)}
-            onSave={({ level }) => setUserExperienceLevel(level)}
+            onSave={({ level }) => chooseLevel(level)}
           />
         )}
 
@@ -383,6 +417,10 @@ function App() {
             key="help-support"
             userName={currentUser ? currentUser.split('@')[0] : 'Investor'}
             onBack={() => setShowHelpSupport(false)}
+            onOpenArticle={() => {
+              setShowHelpSupport(false);
+              setShowHelpArticle(true);
+            }}
           />
         )}
 
@@ -429,8 +467,8 @@ function App() {
           <ExperienceLevel
             key="experience-level"
             currentLevel={userExperienceLevel}
-            onSelectLevel={(level) => setUserExperienceLevel(level)}
-            onSave={(level) => setUserExperienceLevel(level)}
+            onSelectLevel={chooseLevel}
+            onSave={chooseLevel}
             onBack={() => setShowExperienceLevel(false)}
           />
         )}
@@ -440,7 +478,6 @@ function App() {
           <GuideQuizModal
             key="guide-quiz"
             onClose={() => setShowGuideQuiz(false)}
-            onCompleteQuiz={() => setShowGuideQuiz(false)}
           />
         )}
 
@@ -448,6 +485,7 @@ function App() {
         {!selectedStock && !showMarketMovers && !showNewsList && !showNewsDetail && !showLegalInfo && !showLegal && !showDisclaimer && !showDataSources && !showAppearance && !showPreferences && !showUpdatePassword && !showAccountDetails && !showGuideSettings && !showHelpSupport && !showAbout && !showCompanyDetails && !showIntermediateDetail && !showLiveChat && !showExperienceLevel && !showGuideQuiz && showGuideLesson && (
           <GuideExpanded
             key="guide-lesson"
+            initialModule={lessonIndex}
             onBack={() => setShowGuideLesson(false)}
             onOpenSettings={() => setShowGuideSettings(true)}
             onOpenQuiz={() => {
@@ -473,7 +511,10 @@ function App() {
         {showHelpArticle && (
           <HelpArticle
             key="help-article"
-            onBack={() => setShowHelpArticle(false)}
+            onBack={() => {
+              setShowHelpArticle(false);
+              setShowHelpSupport(true);
+            }}
             onOpenLiveChat={() => {
               setShowHelpArticle(false);
               setShowLiveChat(true);
@@ -512,7 +553,7 @@ function App() {
             onBack={() => setShowSectorBrowser(false)}
             onSelectStock={(stock) => {
               setShowSectorBrowser(false);
-              setSelectedStock(stock);
+              handleSelectStock(stock);
             }}
           />
         )}
@@ -571,7 +612,7 @@ function App() {
                     onCreateAccount={() => setCurrentScreen('signup')}
                     onSelectStock={handleSelectStock}
                   />
-                ) : isDarkMode ? (
+                ) : isDarkMode && userExperienceLevel !== 'intermediate' ? (
                   <HomeDarkMode
                     onSelectStock={handleSelectStock}
                     onViewAllStocks={() => setActiveTab('stocks')}
@@ -588,9 +629,12 @@ function App() {
                     onViewAllStocks={() => setActiveTab('stocks')}
                     onOpenGuide={() => setActiveTab('guide')}
                     onOpenMarketMovers={() => setShowMarketMovers(true)}
+                    onOpenNotifications={() => setShowNotifications(true)}
                   />
                 ) : (
                   <Home
+                    onOpenNotifications={() => setShowNotifications(true)}
+                    onOpenMarketIntelligence={() => setShowMarketIntelligence(true)}
                     userName={currentUser ? currentUser.split('@')[0] : 'Investor'}
                     onSelectStock={handleSelectStock}
                     onViewAllStocks={() => setActiveTab('stocks')}
@@ -612,6 +656,7 @@ function App() {
                   />
                 ) : (
                   <Stocks 
+                    onBrowseSectors={() => setShowSectorBrowser(true)}
                     onSelectStock={handleSelectStock}
                     onOpenIntermediateMTN={() => setShowIntermediateDetail(true)}
                     onOpenDangoteDetails={() => setShowCompanyDetails(true)}
@@ -622,13 +667,13 @@ function App() {
               {activeTab === 'guide' && (
                 userExperienceLevel === 'intermediate' ? (
                   <GuideIntermediate
-                    onOpenLesson={() => setShowGuideLesson(true)}
+                    onOpenLesson={(index) => { setLessonIndex(index); setShowGuideLesson(true); }}
                     onOpenSettings={() => setShowGuideSettings(true)}
                     onSwitchToBeginner={() => setUserExperienceLevel('beginner')}
                   />
                 ) : (
                   <Guide
-                    onOpenLesson={() => setShowGuideLesson(true)}
+                    onOpenLesson={(index) => { setLessonIndex(index); setShowGuideLesson(true); }}
                     onOpenSettings={() => setShowGuideSettings(true)}
                     onSwitchToIntermediate={() => setUserExperienceLevel('intermediate')}
                   />
@@ -643,7 +688,10 @@ function App() {
                       setCurrentScreen('signup');
                     }}
                     onExploreStocks={() => setActiveTab('stocks')}
-                    onAddStock={(stk) => handleToggleWatchlist(stk)}
+                    onAddStock={(stk) => {
+                      // Quick add must never remove a stock that is already saved
+                      if (!watchlist.some((s) => s.symbol === stk.symbol)) handleToggleWatchlist(stk);
+                    }}
                   />
                 ) : watchlist.length === 0 ? (
                   <WatchlistEmptyState

@@ -1,7 +1,9 @@
 import React from 'react';
 import { ArrowLeft, ExternalLink, Calendar, Building2 } from 'lucide-react';
 
-export const NewsDetail = ({ onBack }) => {
+export const NewsDetail = ({ onBack, article }) => {
+  // Articles from the news list only have a summary so far
+  const fromList = Boolean(article);
   return (
     <div 
       className="min-h-screen bg-[#F7FAF9] pb-24 pt-4 px-4 sm:px-6 max-w-[440px] mx-auto"
@@ -27,10 +29,10 @@ export const NewsDetail = ({ onBack }) => {
       <div className="bg-gradient-to-tr from-[#006B48] to-[#33AD82] text-white rounded-2xl p-6 mb-5 shadow-md relative overflow-hidden">
         <div className="relative z-10">
           <span className="text-xs font-semibold px-2.5 py-1 bg-white/20 rounded-md uppercase tracking-wider backdrop-blur-sm">
-            Energy & Infrastructure
+            {article?.category || 'Energy & Infrastructure'}
           </span>
           <h2 className="text-[20px] font-bold leading-snug mt-3">
-            Aliko Dangote, Ethiopia and Djibouti to build $600m fuel pipeline
+            {article?.title || 'Aliko Dangote, Ethiopia and Djibouti to build $600m fuel pipeline'}
           </h2>
         </div>
         <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none" />
@@ -40,16 +42,20 @@ export const NewsDetail = ({ onBack }) => {
       <div className="flex items-center gap-4 text-xs text-[#76837D] mb-4 pb-3 border-b border-[#E3EAE6]">
         <div className="flex items-center gap-1.5 font-semibold text-[#17211D]">
           <Building2 className="w-4 h-4 text-[#009966]" />
-          <span>BBC Business</span>
+          <span>{article?.source || 'BBC Business'}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Calendar className="w-3.5 h-3.5" />
-          <span>Fri, Sept 25, 2026</span>
+          <span>{article?.timeAgo || 'Fri, Sept 25, 2026'}</span>
         </div>
       </div>
 
       {/* Article Body */}
       <div className="bg-white border border-[#E3EAE6] rounded-2xl p-5 shadow-sm mb-6">
+        {fromList ? (
+          <p className="text-[14.5px] text-[#414D48] leading-relaxed">{article.summary}</p>
+        ) : (
+        <>
         <div className="text-[14.5px] text-[#414D48] leading-relaxed flex flex-col gap-3.5">
           <p>
             Nigerian industrialist Aliko Dangote has confirmed financial backing and partnership for a landmark $660m (£500m) cross-border fuel pipeline between Ethiopia and Djibouti.
@@ -74,6 +80,8 @@ export const NewsDetail = ({ onBack }) => {
             <ExternalLink className="w-4 h-4" />
           </a>
         </div>
+        </>
+        )}
       </div>
     </div>
   );

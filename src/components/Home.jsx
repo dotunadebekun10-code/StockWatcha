@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, ArrowDownRight, ArrowRight, ChevronUp, Newspaper } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, ArrowRight, ChevronUp, Newspaper, Bell } from 'lucide-react';
 import { MOCK_STOCKS } from '../data/mockStocks';
 
-export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, onOpenGuide, onOpenMarketMovers, onOpenNews }) => {
+export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, onOpenGuide, onOpenMarketMovers, onOpenNews, onOpenNotifications, onOpenMarketIntelligence }) => {
   const [activeMoverTab, setActiveMoverTab] = useState('active'); // 'active' | 'gainers' | 'losers'
   const [activeCardIndex, setActiveCardIndex] = useState(0);
 
@@ -55,13 +55,18 @@ export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, on
       data-name="Home Page for Begineers"
     >
       {/* Top Greeting */}
-      <div className="mb-4">
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div>
         <h1 className="text-[22px] font-bold text-[#17211D] tracking-tight">
           Good morning, {userName} 👋
         </h1>
         <p className="text-[13px] text-[#76837D] font-medium mt-0.5">
           Lets keep learning and growing
         </p>
+        </div>
+        <button type="button" onClick={onOpenNotifications} aria-label="Notifications" className="p-2 rounded-xl bg-white border border-[#E3EAE6] text-[#17211D] cursor-pointer">
+          <Bell className="w-5 h-5" />
+        </button>
       </div>
 
       {/* Green Card Carousel (auto-swipes every 5s) */}
@@ -267,6 +272,9 @@ export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, on
       </div>
 
       {/* News Teaser Card */}
+      <button type="button" onClick={onOpenMarketIntelligence} className="mb-3 text-[14px] font-medium text-[#009966] hover:underline cursor-pointer">
+        See market intelligence
+      </button>
       <div 
         onClick={onOpenNews}
         className="bg-white border border-[#E3EAE6] rounded-2xl p-4 shadow-sm hover:border-[#009966]/40 transition-colors cursor-pointer"

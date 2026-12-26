@@ -13,7 +13,8 @@ import {
   BarChart3, 
   Compass, 
   CheckCircle2, 
-  ArrowUpRight 
+  ArrowUpRight,
+  Bell
 } from 'lucide-react';
 
 /**
@@ -35,7 +36,8 @@ export const HomeIntermediate = ({
   onOpenIntermediateMTN,
   onViewAllStocks,
   onOpenGuide,
-  onOpenMarketMovers
+  onOpenMarketMovers,
+  onOpenNotifications
 }) => {
   return (
     <motion.div
@@ -61,9 +63,9 @@ export const HomeIntermediate = ({
               Let’s keep learning and growing
             </p>
           </div>
-          <div className="w-11 h-11 rounded-2xl bg-[#EDE9FE] text-[#7C3AED] font-bold flex items-center justify-center border border-[#7C3AED]/20">
-            <Zap className="w-5 h-5" />
-          </div>
+          <button type="button" onClick={onOpenNotifications} aria-label="Notifications" className="w-11 h-11 rounded-2xl bg-[#EDE9FE] text-[#7C3AED] flex items-center justify-center border border-[#7C3AED]/20 cursor-pointer">
+            <Bell className="w-5 h-5" />
+          </button>
         </div>
       </div>
 
@@ -135,9 +137,9 @@ export const HomeIntermediate = ({
             </div>
 
             <div className="text-right">
-              <p className="text-[16px] font-extrabold text-[#17211D]">₦44.10</p>
+              <p className="text-[16px] font-extrabold text-[#17211D]">₦420.00</p>
               <span className="inline-flex items-center text-[11px] font-bold text-[#15803D] bg-[#DCFCE7] px-1.5 py-0.5 rounded">
-                +1.13%
+                +2.80%
               </span>
             </div>
           </div>
@@ -172,26 +174,26 @@ export const HomeIntermediate = ({
             {
               symbol: 'MTNN',
               name: 'MTN Nigeria',
-              price: '₦44.10',
-              change: '+1.13%',
+              price: '₦420.00',
+              change: '+2.80%',
               isPositive: true,
-              pe: '13.4x'
+              pe: '12.4x'
             },
             {
               symbol: 'DANGCEM',
               name: 'Dangote Cement',
-              price: '₦675.00',
-              change: '+2.27%',
+              price: '₦652.50',
+              change: '+1.30%',
               isPositive: true,
-              pe: '16.4x'
+              pe: '14.8x'
             },
             {
               symbol: 'GTCO',
               name: 'Guaranty Trust Holding',
-              price: '₦52.50',
-              change: '+1.15%',
+              price: '₦44.10',
+              change: '+1.13%',
               isPositive: true,
-              pe: '4.8x'
+              pe: '4.1x'
             }
           ].map((stk, idx) => (
             <button

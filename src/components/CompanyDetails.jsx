@@ -35,15 +35,15 @@ export const CompanyDetails = ({
   stock = {
     symbol: 'DANGCEM',
     name: 'Dangote Cement Plc',
-    price: 675.0,
-    change: 15.0,
-    changePercent: 2.27,
+    price: 652.5,
+    change: 8.13,
+    changePercent: 1.30,
     currency: 'NGN',
-    marketCap: '₦11.50 Trillion',
-    peRatio: 16.4,
-    dividendYield: '4.8%',
-    high52: '₦720.00',
-    low52: '₦320.00',
+    marketCap: '₦6.2 Trillion',
+    peRatio: 14.8,
+    dividendYield: '4.5%',
+    high52: '₦780.00',
+    low52: '₦480.00',
     volume: '1,420,500',
     exchange: 'NGX',
     sector: 'Industrial Goods'
@@ -209,7 +209,7 @@ export const CompanyDetails = ({
                 <div className="w-full h-2 rounded-full bg-[#E3EAE6] relative overflow-hidden">
                   <div 
                     className="absolute top-0 bottom-0 left-0 bg-[#009966] rounded-full" 
-                    style={{ width: '74%' }} 
+                    style={{ width: '57%' }} 
                   />
                 </div>
               </div>

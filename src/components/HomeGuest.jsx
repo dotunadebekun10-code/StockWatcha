@@ -299,7 +299,7 @@ export const HomeGuest = ({
             <button
               key={idx}
               type="button"
-              onClick={() => onSelectStock && onSelectStock({ symbol: item.symbol, name: item.name })}
+              onClick={() => onSelectStock && onSelectStock(item)}
               className="w-full bg-white border border-[#E3EAE6] rounded-xl p-3.5 flex items-center justify-between hover:border-[#009966]/30 transition-colors text-left cursor-pointer shadow-2xs"
             >
               <div className="flex items-center gap-3">

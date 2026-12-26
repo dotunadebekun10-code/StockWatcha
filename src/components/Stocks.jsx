@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { Search, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { MOCK_STOCKS } from '../data/mockStocks';
 
-export const Stocks = ({ onSelectStock }) => {
+export const Stocks = ({ onSelectStock, onBrowseSectors }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = ['All', 'Banking', 'Consumer Goods', 'Industrials', 'Energy', 'Telecommunications'];
+  const categories = ['All', 'Banking', 'Consumer Goods', 'Industrials', 'Energy', 'Telecommunications', 'Insurance'];
 
   const filteredStocks = MOCK_STOCKS.filter((stock) => {
     const matchesCategory = selectedCategory === 'All' || stock.sector.toLowerCase().includes(selectedCategory.toLowerCase());
@@ -43,6 +43,9 @@ export const Stocks = ({ onSelectStock }) => {
       </div>
 
       {/* Categories Header */}
+      <button type="button" onClick={onBrowseSectors} className="mb-4 text-[13px] font-medium text-[#009966] hover:underline cursor-pointer">
+        Browse NGX sectors
+      </button>
       <div className="flex items-center justify-between mb-2.5">
         <h2 className="text-[15px] font-semibold text-[#17211D]">Categories</h2>
         <button

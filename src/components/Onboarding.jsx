@@ -151,12 +151,12 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
 
             <div className="my-3">
               <div className="flex justify-between text-[11px] text-[#76837D] font-medium mb-1">
-                <span>52W Low: ₦500.00</span>
+                <span>52W Low: ₦480.00</span>
                 <span className="text-[#17211D] font-semibold">₦652.50</span>
-                <span>52W High: ₦750.00</span>
+                <span>52W High: ₦780.00</span>
               </div>
               <div className="h-2 w-full bg-[#E3EAE6] rounded-full relative overflow-hidden">
-                <div className="h-full bg-[#009966] rounded-full w-[65%]" />
+                <div className="h-full bg-[#009966] rounded-full w-[57%]" />
               </div>
             </div>
 
@@ -259,8 +259,8 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-[12.5px] font-semibold text-[#17211D]">₦129.00</p>
-                  <p className="text-[10.5px] font-medium text-[#DC2626]">-4.23%</p>
+                  <p className="text-[12.5px] font-semibold text-[#17211D]">₦41.50</p>
+                  <p className="text-[10.5px] font-medium text-[#DC2626]">-0.45%</p>
                 </div>
               </div>
 
@@ -275,8 +275,8 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-[12.5px] font-semibold text-[#17211D]">₦844.55</p>
-                  <p className="text-[10.5px] font-medium text-[#15803D]">+0.48%</p>
+                  <p className="text-[12.5px] font-semibold text-[#17211D]">₦420.00</p>
+                  <p className="text-[10.5px] font-medium text-[#15803D]">+2.80%</p>
                 </div>
               </div>
             </div>

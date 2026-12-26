@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, MessageSquare, HelpCircle, Send, ChevronRight, X, Bot, CheckCheck } from 'lucide-react';
 
-export const HelpSupport = ({ userName, onBack }) => {
+export const HelpSupport = ({ userName, onBack, onOpenArticle }) => {
   const [showLiveChat, setShowLiveChat] = useState(false);
   const [chatMessages, setChatMessages] = useState([
     {
@@ -123,6 +123,11 @@ export const HelpSupport = ({ userName, onBack }) => {
             <Send className="w-4 h-4" />
           </div>
         </div>
+
+        <button type="button" onClick={onOpenArticle} className="w-full mb-5 p-4 bg-white border border-[#E3EAE6] rounded-2xl flex items-center justify-between text-[15px] font-semibold text-[#17211D] shadow-sm cursor-pointer">
+          <span>Read the help guide</span>
+          <ChevronRight className="w-4 h-4 text-[#76837D]" />
+        </button>
 
         {/* FAQ Section */}
         <div className="mb-6">

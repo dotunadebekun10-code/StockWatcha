@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ShieldCheck, AlertTriangle, FileText } from 'lucide-react';
 
-export const Legal = ({ onBack }) => {
-  const [activeTab, setActiveTab] = useState('terms'); // 'terms' | 'privacy' | 'disclaimer'
+export const Legal = ({ onBack, initialTab = 'terms' }) => {
+  const [activeTab, setActiveTab] = useState(initialTab); // 'terms' | 'privacy' | 'disclaimer'
 
   return (
     <div 

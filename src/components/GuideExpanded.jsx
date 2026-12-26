@@ -10,8 +10,8 @@ import { ArrowLeft, TrendingUp, Settings } from 'lucide-react';
  * - Lesson heading (17px SemiBold #17211D) & body (14px Regular #414D48)
  * - Bottom pagination: Previous Page | Page X/Y (#EFF6FF / #2B7FFF) | Next Page (#E6F5F0 / #33AD82)
  */
-export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz }) => {
-  const [activeModuleIndex, setActiveModuleIndex] = useState(0);
+export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz, initialModule = 0 }) => {
+  const [activeModuleIndex, setActiveModuleIndex] = useState(initialModule);
   const [currentPage, setCurrentPage] = useState(1);
 
   const modules = [

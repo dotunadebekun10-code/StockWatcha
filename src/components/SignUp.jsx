@@ -9,6 +9,7 @@ export const SignUp = ({
   onNavigateToSignIn,
   onGoogleSignUp,
   onSignUpSuccess,
+  onOpenLegal,
 }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -180,13 +181,13 @@ export const SignUp = ({
           <div className="text-center pt-2" data-node-id="1734:20488">
             <p className="text-[13px] text-[#76837D] leading-relaxed">
               By creating an account you agree to the{' '}
-              <a href="#terms" className="text-[#009966] hover:underline">
+              <button type="button" onClick={() => onOpenLegal?.('terms')} className="text-[#009966] hover:underline cursor-pointer">
                 Terms of Use
-              </a>{' '}
+              </button>{' '}
               and{' '}
-              <a href="#privacy" className="text-[#009966] hover:underline">
+              <button type="button" onClick={() => onOpenLegal?.('privacy')} className="text-[#009966] hover:underline cursor-pointer">
                 Privacy Policy
-              </a>
+              </button>
               .
             </p>
           </div>

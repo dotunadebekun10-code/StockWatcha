@@ -51,16 +51,16 @@ export const WatchlistEmptyState = ({
       symbol: 'MTNN',
       name: 'MTN Nigeria Communications',
       sector: 'Telecommunications',
-      price: '₦44.10',
-      change: '+1.13%',
+      price: '₦420.00',
+      change: '+2.80%',
       isPositive: true
     },
     {
       symbol: 'GTCO',
       name: 'Guaranty Trust Holding Co',
       sector: 'Banking',
-      price: '₦52.50',
-      change: '+1.15%',
+      price: '₦44.10',
+      change: '+1.13%',
       isPositive: true
     },
     {

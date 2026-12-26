@@ -202,8 +202,8 @@ export const Appearance = ({ onBack, isDarkMode, onToggleDarkMode }) => {
                 <p className="text-[12px] text-[#76837D]">DANGCEM · NGX</p>
               </div>
               <div className="ml-auto text-right">
-                <p className="text-[14px] font-bold text-[#17211D]">₦675.00</p>
-                <p className="text-[12px] font-semibold text-[#15803D]">+2.4%</p>
+                <p className="text-[14px] font-bold text-[#17211D]">₦652.50</p>
+                <p className="text-[12px] font-semibold text-[#15803D]">+1.30%</p>
               </div>
             </div>
             <p className="text-[12px] text-[#76837D] leading-relaxed">

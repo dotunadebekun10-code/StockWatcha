@@ -1,3 +1,28 @@
+const toNumber = (value) => parseFloat(String(value ?? '').replace(/[^0-9.-]/g, '')) || 0;
+
+// Turns any screen's stock object into a complete record the other screens can display
+export const toStock = (stock) => {
+  const match = MOCK_STOCKS.find((s) => s.symbol === stock.symbol);
+  if (match) return match;
+
+  const changePercent = toNumber(stock.changePercent ?? stock.change);
+  return {
+    exchange: 'NGX',
+    sector: 'Not available',
+    dividendYield: 'Not available',
+    peRatio: '—',
+    whyInvestorsLike: [],
+    risksToKnow: [],
+    ...stock,
+    price: toNumber(stock.price),
+    changePercent,
+    isPositive: stock.isPositive ?? changePercent >= 0,
+    marketCap: stock.marketCap || 'Not available',
+    high52: stock.high52 ? String(stock.high52).replace('₦', '') : '—',
+    low52: stock.low52 ? String(stock.low52).replace('₦', '') : '—',
+  };
+};
+
 export const MOCK_STOCKS = [
   {
     symbol: "DANGCEM",
