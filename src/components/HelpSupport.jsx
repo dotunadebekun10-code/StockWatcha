@@ -73,26 +73,24 @@ export const HelpSupport = ({ userName, onBack, onOpenArticle }) => {
       data-name="Help & Support Page"
     >
       {/* Hero Header Area (Figma node 1663:5406) */}
-      <div className="bg-[#009966] text-white px-6 pt-6 pb-8 rounded-b-[32px] shadow-sm relative">
-        <div className="flex items-center justify-between mb-4">
+      <div className="bg-gradient-to-b from-[#009966] to-[#0D7955] text-white px-6 pt-6 pb-10 relative">
+        <div className="flex items-center justify-between mb-6">
+          <span className="text-[16px] font-bold">StockWatcha</span>
           <button
             type="button"
             onClick={onBack}
-            className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors cursor-pointer"
-            aria-label="Back"
+            className="p-1 cursor-pointer"
+            aria-label="Close"
           >
-            <ArrowLeft className="w-5 h-5 text-white" />
+            <X className="w-6 h-6 text-white" />
           </button>
-          <span className="text-xs font-semibold px-2.5 py-1 bg-white/20 rounded-full">
-            Support
-          </span>
         </div>
 
         <div className="mt-2" data-node-id="1663:5414">
-          <h1 className="text-[22px] font-bold tracking-tight">
-            Hello {userName || 'Investor'}
+          <h1 className="text-[22px] font-semibold tracking-tight">
+            Hello 👋
           </h1>
-          <p className="text-[16px] text-emerald-100 font-medium mt-0.5">
+          <p className="text-[22px] font-semibold">
             How can we help?
           </p>
         </div>

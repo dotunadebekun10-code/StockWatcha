@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 
 export const Preferences = ({ onBack, isDarkMode, onToggleDarkMode, followSystem, onToggleFollowSystem }) => {
   const darkMode = isDarkMode;
@@ -21,22 +21,22 @@ export const Preferences = ({ onBack, isDarkMode, onToggleDarkMode, followSystem
       data-name="Preferences"
     >
       {/* Top Header */}
-      <div className="flex items-center gap-3.5 mb-6 pt-2">
+      <div className="flex items-center gap-3 mb-6 pt-2">
         <button
           type="button"
           onClick={onBack}
-          className="w-10 h-10 rounded-full bg-white border border-[#E3EAE6] flex items-center justify-center text-[#17211D] hover:bg-gray-50 transition-colors shadow-sm cursor-pointer"
+          className="p-1 text-[#414D48] cursor-pointer"
           aria-label="Back to Profile"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ChevronLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-[20px] font-bold text-[#17211D] tracking-tight">
+        <h1 className="text-[16px] font-semibold text-[#17211D]">
           Preferences
         </h1>
       </div>
 
       {/* Settings Options Group */}
-      <div className="bg-white border border-[#E3EAE6] rounded-2xl divide-y divide-[#E3EAE6] shadow-sm overflow-hidden">
+      <div className="divide-y divide-[#E3EAE6]">
         {/* 1. Follow System Preferences */}
         <div className="p-4 sm:p-5 flex items-center justify-between gap-4" data-node-id="1981:5239">
           <div className="flex-1 pr-2">
