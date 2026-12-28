@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { Search, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { MOCK_STOCKS } from '../data/mockStocks';
+import { motion } from 'framer-motion';
+
+const SPRING = { type: 'spring', stiffness: 380, damping: 30, mass: 0.8 };
 
 export const Stocks = ({ onSelectStock, onBrowseSectors }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -50,17 +53,21 @@ export const Stocks = ({ onSelectStock, onBrowseSectors }) => {
       {/* Category Pills */}
       <div className="flex gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar">
         {categories.map((cat) => (
-          <button
+          <motion.button
             key={cat}
+            type="button"
+            whileTap={{ scale: 0.94 }}
+            transition={SPRING}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-1.5 rounded-[10px] text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
-              selectedCategory === cat
-                ? 'bg-[#009966] text-white shadow-sm'
-                : 'bg-[#EBF0EE] text-[#009966]'
+            className={`relative px-4 py-1.5 rounded-[10px] bg-[#EBF0EE] text-[14px] font-medium whitespace-nowrap cursor-pointer ${
+              selectedCategory === cat ? 'text-white' : 'text-[#009966]'
             }`}
           >
-            {cat === 'Telecommunications' ? 'Tech' : cat}
-          </button>
+            {selectedCategory === cat && (
+              <motion.span layoutId="stockCategoryPill" transition={SPRING} className="absolute inset-0 rounded-[10px] bg-[#009966]" />
+            )}
+            <span className="relative">{cat === 'Telecommunications' ? 'Tech' : cat}</span>
+          </motion.button>
         ))}
       </div>
 
@@ -73,11 +80,15 @@ export const Stocks = ({ onSelectStock, onBrowseSectors }) => {
 
       {/* Stocks Cards List */}
       <div className="flex flex-col gap-3">
-        {filteredStocks.map((stock) => (
-          <div
-            key={stock.symbol}
+        {filteredStocks.map((stock, index) => (
+          <motion.div
+            key={`${selectedCategory}-${stock.symbol}`}
+            initial={{ opacity: 0, y: 14, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ ...SPRING, delay: Math.min(index, 6) * 0.035 }}
             onClick={() => onSelectStock(stock)}
-            className="bg-white border border-[#E3EAE6] rounded-2xl p-4 flex items-center justify-between hover:border-[#009966]/40 hover:shadow-sm transition-all cursor-pointer"
+            className="bg-white border border-[#E3EAE6] rounded-2xl p-4 flex items-center justify-between hover:border-[#009966]/40 hover:shadow-sm transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5">
               <div className="w-11 h-11 rounded-xl bg-[#E6F5F0] text-[#009966] font-bold text-sm flex items-center justify-center border border-[#009966]/15">
@@ -110,7 +121,7 @@ export const Stocks = ({ onSelectStock, onBrowseSectors }) => {
                 {stock.isPositive ? '+' : ''}{stock.changePercent}%
               </p>
             </div>
-          </div>
+          </motion.div>
         ))}
 
         {filteredStocks.length === 0 && (

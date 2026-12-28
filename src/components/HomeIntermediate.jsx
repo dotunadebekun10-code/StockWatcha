@@ -14,7 +14,9 @@ import {
   Compass, 
   CheckCircle2, 
   ArrowUpRight,
-  Bell
+  Bell,
+  Search,
+  User
 } from 'lucide-react';
 
 /**
@@ -51,58 +53,38 @@ export const HomeIntermediate = ({
       data-name="Home Page for Intermediate"
     >
       {/* Header / Greeting */}
-      <div className="pt-2">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-bold text-[#7C3AED] uppercase tracking-wider bg-[#EDE9FE] px-2.5 py-0.5 rounded-full">
-              Intermediate Track
-            </span>
-            <h1 className="text-[21px] font-extrabold text-[#17211D] tracking-tight mt-1.5 leading-tight">
-              Good morning, {userName}
-            </h1>
-            <p className="text-[13.5px] text-[#414D48] mt-0.5 font-medium">
-              Let’s keep learning and growing
-            </p>
-          </div>
-          <button type="button" onClick={onOpenNotifications} aria-label="Notifications" className="w-11 h-11 rounded-2xl bg-[#EDE9FE] text-[#7C3AED] flex items-center justify-center border border-[#7C3AED]/20 cursor-pointer">
-            <Bell className="w-5 h-5" />
-          </button>
+      <div className="pt-2 flex items-center gap-3">
+        <div className="w-[30px] h-[30px] shrink-0 rounded-full bg-[#009966] text-white flex items-center justify-center">
+          <User className="w-5 h-5" />
         </div>
+        <div className="flex-1">
+          <h1 className="text-[16px] font-semibold text-[#17211D]">Good morning, {userName}</h1>
+          <p className="text-[14px] text-[#414D48]">Let’s keep learning and growing</p>
+        </div>
+        <button type="button" onClick={onViewAllStocks} aria-label="Search stocks" className="p-1.5 text-[#414D48] cursor-pointer">
+          <Search className="w-5 h-5" />
+        </button>
+        <button type="button" onClick={onOpenNotifications} aria-label="Notifications" className="p-1.5 text-[#414D48] cursor-pointer">
+          <Bell className="w-5 h-5" />
+        </button>
       </div>
 
-      {/* Your Path Progress Card (Figma node 2087:5045) */}
-      <div className="bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] rounded-2xl p-5 text-white shadow-sm">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[11px] font-semibold tracking-wider uppercase text-white/80">
-            Your Path
-          </span>
-          <span className="text-[11px] font-bold bg-white/20 px-2 py-0.5 rounded-full">
-            {completedCount} of 8 lessons
-          </span>
-        </div>
-        <h2 className="text-[17px] font-bold leading-tight">
-          Financial Statements & Valuation
-        </h2>
-        <p className="text-[12px] text-white/80 mt-1 leading-relaxed">
-          Master cash flow statements, EBITDA margins, and sector P/E multiples.
-        </p>
-
-        {/* Progress Bar */}
-        <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
-          <div className="flex-1 mr-4">
-            <div className="w-full h-1.5 bg-white/25 rounded-full overflow-hidden">
-              <div className="h-full bg-white rounded-full" style={{ width: `${(completedCount / 8) * 100}%` }} />
-            </div>
+      {/* Intermediate path card (Figma node 2087:5045) */}
+      <div className="bg-[#006B48] rounded-2xl p-5 text-white shadow-md">
+        <div className="flex gap-4">
+          <div className="w-[110px] h-[80px] shrink-0 rounded-xl bg-white/15 flex items-center justify-center">
+            <BarChart3 className="w-9 h-9" />
           </div>
-          <button
-            type="button"
-            onClick={onOpenGuide}
-            className="text-[12px] font-bold text-white hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            <span>Resume</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          <div>
+            <p className="text-[13px] text-white/80">Intermediate Path</p>
+            <h2 className="text-[16px] font-semibold leading-snug mt-1">Reading Financial Statements</h2>
+            <p className="text-[12px] text-white/80 mt-2">{completedCount} of 8 lessons complete</p>
+          </div>
         </div>
+        <button type="button" onClick={onOpenGuide} className="mt-4 w-full h-[42px] rounded-xl bg-[#F7FAF9] text-[#006B48] text-[14px] font-semibold flex items-center justify-center gap-2 cursor-pointer">
+          <span>Continue Lesson</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
       </div>
 
       {/* Why it’s interesting (Figma node 2087:5045) */}

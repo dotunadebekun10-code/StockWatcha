@@ -17,6 +17,9 @@ import {
   User
 } from 'lucide-react';
 
+// Same spring as the Market Movers page
+const SPRING = { type: 'spring', stiffness: 380, damping: 30, mass: 0.8 };
+
 /**
  * HomeGuest (Home Page for Guest)
  * Figma Node: 1472:857 (402x874)
@@ -305,25 +308,33 @@ export const HomeGuest = ({
             { id: 'gainers', label: 'Top Gainers' },
             { id: 'losers', label: 'Top Losers' }
           ].map((tab) => (
-            <button
+            <motion.button
               key={tab.id}
+              type="button"
               onClick={() => setActiveMoverTab(tab.id)}
-              className={`flex-1 py-1.5 text-[12.5px] font-semibold rounded-lg transition-all cursor-pointer ${
-                activeMoverTab === tab.id
-                  ? 'bg-white text-[#17211D] shadow-xs'
-                  : 'text-[#76837D] hover:text-[#17211D]'
+              whileTap={{ scale: 0.94 }}
+              transition={SPRING}
+              className={`relative flex-1 py-1.5 text-[12.5px] font-semibold rounded-lg cursor-pointer ${
+                activeMoverTab === tab.id ? 'text-[#17211D]' : 'text-[#76837D]'
               }`}
             >
-              {tab.label}
-            </button>
+              {activeMoverTab === tab.id && (
+                <motion.span layoutId="guestMoverPill" transition={SPRING} className="absolute inset-0 bg-white rounded-lg shadow-sm" />
+              )}
+              <span className="relative">{tab.label}</span>
+            </motion.button>
           ))}
         </div>
 
         {/* List of movers */}
         <div className="space-y-2.5">
           {currentList.map((item, idx) => (
-            <button
-              key={idx}
+            <motion.button
+              key={`${activeMoverTab}-${item.symbol}`}
+              initial={{ opacity: 0, y: 14, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ ...SPRING, delay: idx * 0.035 }}
               type="button"
               onClick={() => onSelectStock && onSelectStock(item)}
               className="w-full bg-white border border-[#E3EAE6] rounded-xl p-3.5 flex items-center justify-between hover:border-[#009966]/30 transition-colors text-left cursor-pointer shadow-2xs"
@@ -352,7 +363,7 @@ export const HomeGuest = ({
                   {item.change}
                 </span>
               </div>
-            </button>
+            </motion.button>
           ))}
         </div>
       </div>

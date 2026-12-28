@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { MOCK_STOCKS } from '../data/mockStocks';
+import { SPRING } from '../utils/animations';
+
+const TABS = [
+  { id: 'active', label: 'Most Active' },
+  { id: 'gainers', label: 'Top Gainers' },
+  { id: 'losers', label: 'Top Losers' },
+];
 
 export const MarketMovers = ({ onBack, onSelectStock }) => {
   const [activeTab, setActiveTab] = useState('active'); // 'active' | 'gainers' | 'losers'
@@ -42,37 +50,38 @@ export const MarketMovers = ({ onBack, onSelectStock }) => {
 
       {/* Tabs */}
       <div className="flex bg-[#EBF0EE] p-1 rounded-xl mb-5">
-        <button
-          onClick={() => setActiveTab('active')}
-          className={`flex-1 py-2 text-[13.5px] font-medium rounded-lg transition-all cursor-pointer ${
-            activeTab === 'active' ? 'bg-white text-[#009966] shadow-sm font-semibold' : 'text-[#76837D]'
-          }`}
-        >
-          Most Active
-        </button>
-        <button
-          onClick={() => setActiveTab('gainers')}
-          className={`flex-1 py-2 text-[13.5px] font-medium rounded-lg transition-all cursor-pointer ${
-            activeTab === 'gainers' ? 'bg-white text-[#009966] shadow-sm font-semibold' : 'text-[#76837D]'
-          }`}
-        >
-          Top Gainers
-        </button>
-        <button
-          onClick={() => setActiveTab('losers')}
-          className={`flex-1 py-2 text-[13.5px] font-medium rounded-lg transition-all cursor-pointer ${
-            activeTab === 'losers' ? 'bg-white text-[#009966] shadow-sm font-semibold' : 'text-[#76837D]'
-          }`}
-        >
-          Top Losers
-        </button>
+        {TABS.map((tab) => (
+          <motion.button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id)}
+            whileTap={{ scale: 0.94 }}
+            transition={SPRING}
+            className={`relative flex-1 py-2 text-[13.5px] rounded-lg cursor-pointer ${
+              activeTab === tab.id ? 'text-[#009966] font-semibold' : 'text-[#76837D] font-medium'
+            }`}
+          >
+            {activeTab === tab.id && (
+              <motion.span
+                layoutId="moversTabPill"
+                transition={SPRING}
+                className="absolute inset-0 bg-white rounded-lg shadow-sm"
+              />
+            )}
+            <span className="relative">{tab.label}</span>
+          </motion.button>
+        ))}
       </div>
 
       {/* Stock Movers List */}
       <div className="flex flex-col gap-3">
-        {getSortedStocks().map((stock) => (
-          <div
-            key={stock.symbol}
+        {getSortedStocks().map((stock, index) => (
+          <motion.div
+            key={`${activeTab}-${stock.symbol}`}
+            initial={{ opacity: 0, y: 14, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ ...SPRING, delay: Math.min(index, 6) * 0.035 }}
             onClick={() => onSelectStock(stock)}
             className="bg-white rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer shadow-sm"
           >
@@ -100,7 +109,7 @@ export const MarketMovers = ({ onBack, onSelectStock }) => {
                 {stock.isPositive ? '+' : ''}{stock.changePercent}%
               </p>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>

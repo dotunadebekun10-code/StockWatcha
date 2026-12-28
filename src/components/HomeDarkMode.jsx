@@ -11,7 +11,9 @@ import {
   Bookmark, 
   Compass, 
   Sparkles,
-  Zap
+  Zap,
+  Bell,
+  User
 } from 'lucide-react';
 
 /**
@@ -31,10 +33,13 @@ export const HomeDarkMode = ({
   onOpenGuide, 
   onOpenMarketMovers, 
   onOpenNews,
-  onToggleTheme
+  onToggleTheme,
+  onOpenNotifications,
+  userName = 'there'
 }) => {
   const [activeMoverTab, setActiveMoverTab] = useState('active');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showSearch, setShowSearch] = useState(false);
 
   const featuredStock = {
     symbol: 'NEIMETH',
@@ -91,40 +96,54 @@ export const HomeDarkMode = ({
       data-node-id="1725:1080"
       data-name="Home Page for Begineers — Dark Mode"
     >
-      {/* Top Header */}
-      <div className="pt-2">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-bold text-[#00E599] uppercase tracking-wider bg-[#00E599]/15 px-2.5 py-0.5 rounded-full">
-              Dark Mode
-            </span>
-            <h1 className="text-[22px] font-extrabold text-white tracking-tight mt-1.5 leading-tight">
-              Welcome to Stockwatcha
-            </h1>
-          </div>
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="w-10 h-10 rounded-xl bg-[#1A2620] border border-[#2B3B33] text-[#00E599] flex items-center justify-center hover:bg-[#22332B] transition-colors cursor-pointer"
-          >
-            <Sun className="w-5 h-5" />
-          </button>
+      {/* Greeting row, same layout as the light Home */}
+      <div className="pt-2 flex items-center gap-3">
+        <div className="w-[30px] h-[30px] shrink-0 rounded-full bg-[#009966] text-white flex items-center justify-center">
+          <User className="w-5 h-5" />
         </div>
-        <p className="text-[14px] text-[#A7C4B7] mt-1 font-medium">
-          Understand the market. Make better decisions.
-        </p>
+        <div className="flex-1">
+          <h1 className="text-[16px] font-semibold text-white">Good morning, {userName}</h1>
+          <p className="text-[14px] text-[#A7C4B7]">Let’s keep learning and growing</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setShowSearch((v) => !v);
+            setSearchQuery('');
+          }}
+          aria-label="Search"
+          className="p-1.5 text-[#A7C4B7] cursor-pointer"
+        >
+          <Search className="w-5 h-5" />
+        </button>
+        <button type="button" onClick={onOpenNotifications} aria-label="Notifications" className="p-1.5 text-[#A7C4B7] cursor-pointer">
+          <Bell className="w-5 h-5" />
+        </button>
+        <button type="button" onClick={onToggleTheme} aria-label="Switch to light mode" className="p-1.5 text-[#00E599] cursor-pointer">
+          <Sun className="w-5 h-5" />
+        </button>
       </div>
 
-      {/* Dark Search Input */}
-      <div className="relative">
-        <Search className="w-4 h-4 text-[#7A9588] absolute left-3.5 top-1/2 -translate-y-1/2" />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search stocks, sectors, or tickers..."
-          className="w-full bg-[#17231D] border border-[#2B3B33] rounded-2xl pl-10 pr-4 py-3 text-[13.5px] text-white placeholder-[#7A9588] focus:outline-none focus:ring-2 focus:ring-[#00E599]/30 focus:border-[#00E599]"
-        />
+      {showSearch && (
+        <div className="relative">
+          <Search className="w-4 h-4 text-[#7A9588] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            autoFocus
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search companies or stocks"
+            className="w-full bg-[#17231D] border border-[#2B3B33] rounded-2xl pl-10 pr-4 py-3 text-[13.5px] text-white placeholder-[#7A9588] focus:outline-none focus:ring-2 focus:ring-[#00E599]/30 focus:border-[#00E599]"
+          />
+        </div>
+      )}
+
+      {/* Welcome banner */}
+      <div className="bg-[#0B4A35] rounded-2xl p-6 min-h-[126px] flex flex-col justify-center shadow-lg">
+        <p className="text-[15px] text-white">Welcome to Stockwatcha 👋</p>
+        <p className="text-[16px] font-semibold text-white mt-2 leading-snug">
+          Understand the market.<br />Make better decisions.
+        </p>
       </div>
 
       {/* Search results */}

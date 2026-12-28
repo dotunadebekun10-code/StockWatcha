@@ -1,5 +1,8 @@
 import React from 'react';
 import { Home as HomeIcon, TrendingUp, BookOpen, Star, User } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+const SPRING = { type: 'spring', stiffness: 380, damping: 30, mass: 0.8 };
 
 export const Navigation = ({ activeTab, onTabChange }) => {
   const tabs = [
@@ -17,18 +20,22 @@ export const Navigation = ({ activeTab, onTabChange }) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
-            <button
+            <motion.button
               key={tab.id}
+              whileTap={{ scale: 0.9 }}
+              transition={SPRING}
               onClick={() => onTabChange(tab.id)}
               className={`flex flex-col items-center justify-center gap-1 py-1 px-2 rounded-lg transition-colors cursor-pointer ${
                 isActive ? 'text-[#009966]' : 'text-[#76837D] hover:text-[#17211D]'
               }`}
             >
-              <Icon className="w-5 h-5" strokeWidth={isActive ? 2.4 : 1.8} />
+              <motion.span animate={{ scale: isActive ? 1.15 : 1, y: isActive ? -1 : 0 }} transition={SPRING}>
+                <Icon className="w-5 h-5" strokeWidth={isActive ? 2.4 : 1.8} />
+              </motion.span>
               <span className={`text-[12px] ${isActive ? 'font-semibold text-[#009966]' : 'font-normal'}`}>
                 {tab.label}
               </span>
-            </button>
+            </motion.button>
           );
         })}
       </div>

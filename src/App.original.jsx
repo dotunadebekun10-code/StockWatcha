@@ -658,6 +658,8 @@ function App() {
                   />
                 ) : isDarkMode && userExperienceLevel !== 'intermediate' ? (
                   <HomeDarkMode
+                    userName={currentUser}
+                    onOpenNotifications={() => setShowNotifications(true)}
                     onSelectStock={handleSelectStock}
                     onViewAllStocks={() => setActiveTab('stocks')}
                     onOpenGuide={() => setActiveTab('guide')}

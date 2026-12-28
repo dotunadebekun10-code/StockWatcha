@@ -120,9 +120,16 @@ export const CompanyDetails = ({ stock = DANGOTE, onBack, isWatchlisted = false,
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`pb-3 text-[14px] capitalize border-b-2 cursor-pointer ${activeTab === tab ? 'border-[#009966] text-[#009966] font-semibold' : 'border-transparent text-[#76837D]'}`}
+              className={`relative pb-3 text-[14px] capitalize cursor-pointer ${activeTab === tab ? 'text-[#009966] font-semibold' : 'text-[#76837D]'}`}
             >
               {tab}
+              {activeTab === tab && (
+                <motion.span
+                  layoutId="companyTabLine"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30, mass: 0.8 }}
+                  className="absolute left-0 right-0 bottom-0 h-0.5 bg-[#009966]"
+                />
+              )}
             </button>
           ))}
         </div>

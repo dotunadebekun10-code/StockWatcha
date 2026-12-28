@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ArrowDownRight, ArrowRight, ChevronUp, Newspaper, Bell, Search, User } from 'lucide-react';
 import { MOCK_STOCKS } from '../data/mockStocks';
 
+// Same spring as the Market Movers page
+const SPRING = { type: 'spring', stiffness: 380, damping: 30, mass: 0.8 };
+
 export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, onOpenGuide, onOpenMarketMovers, onOpenNews, onOpenNotifications, onOpenMarketIntelligence }) => {
   const [activeMoverTab, setActiveMoverTab] = useState('active'); // 'active' | 'gainers' | 'losers'
   const [activeCardIndex, setActiveCardIndex] = useState(0);
@@ -205,37 +208,38 @@ export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, on
 
         {/* Tab Switcher */}
         <div className="flex bg-[#EBF0EE] p-1 rounded-xl mb-4">
-          <button
-            onClick={() => setActiveMoverTab('active')}
-            className={`flex-1 py-1.5 text-[13px] font-medium rounded-lg transition-all cursor-pointer ${
-              activeMoverTab === 'active' ? 'bg-white text-[#009966] shadow-sm' : 'text-[#76837D]'
-            }`}
-          >
-            Most Active
-          </button>
-          <button
-            onClick={() => setActiveMoverTab('gainers')}
-            className={`flex-1 py-1.5 text-[13px] font-medium rounded-lg transition-all cursor-pointer ${
-              activeMoverTab === 'gainers' ? 'bg-white text-[#009966] shadow-sm' : 'text-[#76837D]'
-            }`}
-          >
-            Top Gainers
-          </button>
-          <button
-            onClick={() => setActiveMoverTab('losers')}
-            className={`flex-1 py-1.5 text-[13px] font-medium rounded-lg transition-all cursor-pointer ${
-              activeMoverTab === 'losers' ? 'bg-white text-[#009966] shadow-sm' : 'text-[#76837D]'
-            }`}
-          >
-            Top Losers
-          </button>
+          {[
+            { id: 'active', label: 'Most Active' },
+            { id: 'gainers', label: 'Top Gainers' },
+            { id: 'losers', label: 'Top Losers' },
+          ].map((tab) => (
+            <motion.button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveMoverTab(tab.id)}
+              whileTap={{ scale: 0.94 }}
+              transition={SPRING}
+              className={`relative flex-1 py-1.5 text-[13px] font-medium rounded-lg cursor-pointer ${
+                activeMoverTab === tab.id ? 'text-[#009966]' : 'text-[#76837D]'
+              }`}
+            >
+              {activeMoverTab === tab.id && (
+                <motion.span layoutId="homeMoverPill" transition={SPRING} className="absolute inset-0 bg-white rounded-lg shadow-sm" />
+              )}
+              <span className="relative">{tab.label}</span>
+            </motion.button>
+          ))}
         </div>
 
         {/* Stock List */}
         <div className="flex flex-col gap-2.5">
-          {getFilteredMovers().slice(0, 4).map((stock) => (
-            <div
-              key={stock.symbol}
+          {getFilteredMovers().slice(0, 4).map((stock, index) => (
+            <motion.div
+              key={`${activeMoverTab}-${stock.symbol}`}
+              initial={{ opacity: 0, y: 14, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ ...SPRING, delay: index * 0.035 }}
               onClick={() => onSelectStock(stock)}
               className="bg-white border border-[#E3EAE6] rounded-xl p-3.5 flex items-center justify-between hover:border-[#009966]/40 transition-colors cursor-pointer shadow-sm"
             >
@@ -268,7 +272,7 @@ export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, on
                   {stock.isPositive ? '+' : ''}{stock.changePercent}%
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

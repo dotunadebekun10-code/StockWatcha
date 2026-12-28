@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { Star, Trash2, Search, Plus } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+const SPRING = { type: 'spring', stiffness: 380, damping: 30, mass: 0.8 };
 
 export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onExploreStocks }) => {
   const [showSearch, setShowSearch] = useState(false);
@@ -85,10 +88,14 @@ export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onE
       ) : (
         /* Watchlist Items */
         <div className="flex flex-col gap-3">
-          {filteredWatchlist.map((stock) => (
-            <div
+          {filteredWatchlist.map((stock, index) => (
+            <motion.div
               key={stock.symbol}
-              className="bg-white rounded-2xl p-4 flex items-center justify-between shadow-sm transition-all"
+              layout
+              initial={{ opacity: 0, y: 14, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ ...SPRING, delay: Math.min(index, 6) * 0.035 }}
+              className="bg-white rounded-2xl p-4 flex items-center justify-between shadow-sm"
             >
               <div 
                 onClick={() => onSelectStock(stock)}
@@ -131,7 +138,7 @@ export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onE
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       )}
