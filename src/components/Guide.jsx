@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   BookOpen,
   TrendingUp,
@@ -111,16 +112,23 @@ export const Guide = ({ onOpenLesson, onOpenSettings, onSwitchToIntermediate }) 
       </div>
 
       {/* Segmented Path Toggle */}
-      <div className="bg-white border border-[#E3EAE6] p-1 rounded-xl flex items-center mb-6 shadow-sm">
+      <div className="bg-white border border-[#E3EAE6] p-1 rounded-xl flex items-center mb-6 shadow-sm relative">
         <button
           type="button"
           onClick={() => setLearningPath('beginner')}
-          className={`flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+          className={`relative z-10 flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
             learningPath === 'beginner'
-              ? 'bg-[#009966] text-white shadow-sm'
+              ? 'text-white'
               : 'text-[#76837D] hover:text-[#17211D]'
           }`}
         >
+          {learningPath === 'beginner' && (
+            <motion.div
+              layoutId="guidePathPill"
+              transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+              className="absolute inset-0 bg-[#009966] rounded-lg shadow-sm -z-10"
+            />
+          )}
           <span>Beginner Path</span>
           <span
             className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${
@@ -139,12 +147,19 @@ export const Guide = ({ onOpenLesson, onOpenSettings, onSwitchToIntermediate }) 
             setLearningPath('intermediate');
             if (onSwitchToIntermediate) onSwitchToIntermediate();
           }}
-          className={`flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold transition-all cursor-pointer ${
+          className={`relative z-10 flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold transition-colors cursor-pointer ${
             learningPath === 'intermediate'
-              ? 'bg-[#009966] text-white shadow-sm'
+              ? 'text-white'
               : 'text-[#76837D] hover:text-[#17211D]'
           }`}
         >
+          {learningPath === 'intermediate' && (
+            <motion.div
+              layoutId="guidePathPill"
+              transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+              className="absolute inset-0 bg-[#009966] rounded-lg shadow-sm -z-10"
+            />
+          )}
           Intermediate Path
         </button>
       </div>

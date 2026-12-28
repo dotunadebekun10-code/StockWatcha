@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import {
   FileSpreadsheet,
   TrendingUp,
@@ -95,19 +96,24 @@ export const GuideIntermediate = ({
       </div>
 
       {/* Segmented Path Toggle */}
-      <div className="bg-white border border-[#E3EAE6] p-1 rounded-xl flex items-center mb-6 shadow-sm">
+      <div className="bg-white border border-[#E3EAE6] p-1 rounded-xl flex items-center mb-6 shadow-sm relative">
         <button
           type="button"
           onClick={() => onSwitchToBeginner && onSwitchToBeginner()}
-          className="flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold text-[#76837D] hover:text-[#17211D] transition-all cursor-pointer"
+          className="relative z-10 flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold text-[#76837D] hover:text-[#17211D] transition-colors cursor-pointer"
         >
           Beginner Path
         </button>
 
         <button
           type="button"
-          className="flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold flex items-center justify-center gap-2 bg-[#009966] text-white shadow-sm transition-all cursor-pointer"
+          className="relative z-10 flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold flex items-center justify-center gap-2 text-white transition-colors cursor-pointer"
         >
+          <motion.div
+            layoutId="guidePathPill"
+            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+            className="absolute inset-0 bg-[#009966] rounded-lg shadow-sm -z-10"
+          />
           <span>Intermediate Path</span>
           <span className="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center bg-white/20 text-white">
             6
