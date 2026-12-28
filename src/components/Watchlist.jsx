@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, ArrowDownRight, Star, Trash2, Search, PlusCircle } from 'lucide-react';
+import { Star, Trash2, Search, Plus } from 'lucide-react';
 
 export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onExploreStocks }) => {
   const [showSearch, setShowSearch] = useState(false);
@@ -41,9 +41,9 @@ export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onE
             type="button"
             onClick={onExploreStocks}
             aria-label="Add stock to watchlist"
-            className="text-[#17211D] hover:text-[#009966] transition-colors cursor-pointer"
+            className="w-[26px] h-[26px] rounded-full bg-[#EBF0EE] flex items-center justify-center text-[#17211D] hover:text-[#009966] transition-colors cursor-pointer"
           >
-            <PlusCircle className="w-[24px] h-[24px]" />
+            <Plus className="w-4 h-4" />
           </button>
         </div>
       </div>
@@ -88,7 +88,7 @@ export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onE
           {filteredWatchlist.map((stock) => (
             <div
               key={stock.symbol}
-              className="bg-white border border-[#E3EAE6] rounded-2xl p-4 flex items-center justify-between shadow-sm hover:border-[#009966]/40 transition-all"
+              className="bg-white rounded-2xl p-4 flex items-center justify-between shadow-sm transition-all"
             >
               <div 
                 onClick={() => onSelectStock(stock)}
@@ -101,8 +101,8 @@ export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onE
                   <h3 className="text-[15px] font-semibold text-[#17211D] leading-tight truncate">
                     {stock.name}
                   </h3>
-                  <p className="text-[12.5px] text-[#76837D] mt-0.5 truncate uppercase">
-                    {stock.symbol} · {stock.sector}
+                  <p className="text-[13px] text-[#76837D] mt-0.5 truncate">
+                    {stock.symbol} · NGX · {stock.sector}
                   </p>
                 </div>
               </div>
@@ -115,14 +115,9 @@ export const Watchlist = ({ watchlist, onSelectStock, onRemoveFromWatchlist, onE
                   <p className="text-[15px] font-semibold text-[#17211D]">
                     ₦{stock.price.toFixed(2)}
                   </p>
-                  <p className={`text-[12.5px] font-medium inline-flex items-center ${
-                    stock.isPositive ? 'text-[#00A63E]' : 'text-[#DC2626]'
+                  <p className={`text-[12.5px] font-medium ${
+                    stock.isPositive ? 'text-[#15803D]' : 'text-[#DC2626]'
                   }`}>
-                    {stock.isPositive ? (
-                      <ArrowUpRight className="w-3.5 h-3.5 mr-0.5" />
-                    ) : (
-                      <ArrowDownRight className="w-3.5 h-3.5 mr-0.5" />
-                    )}
                     {stock.isPositive ? '+' : ''}{stock.changePercent}%
                   </p>
                 </div>

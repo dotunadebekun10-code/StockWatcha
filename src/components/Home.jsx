@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, ArrowDownRight, ArrowRight, ChevronUp, Newspaper, Bell } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, ArrowRight, ChevronUp, Newspaper, Bell, Search, User } from 'lucide-react';
 import { MOCK_STOCKS } from '../data/mockStocks';
 
 export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, onOpenGuide, onOpenMarketMovers, onOpenNews, onOpenNotifications, onOpenMarketIntelligence }) => {
@@ -11,19 +11,13 @@ export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, on
 
   const guideCards = [
     {
+      title: 'Welcome to Stockwatcha 👋',
+      subtitle: 'Understand the market. Make better decisions.',
+    },
+    {
       badge: 'Beginner guide · 3 min read',
       title: 'Understanding Company Financials',
       subtitle: 'Learn how to read revenue, profit margins, and P/E ratios on the NGX.',
-    },
-    {
-      badge: 'Beginner guide · 4 min read',
-      title: 'How Dividends Work in Nigeria',
-      subtitle: 'Learn how companies share profits with shareholders.',
-    },
-    {
-      badge: 'Beginner guide · 5 min read',
-      title: 'Reading Market Movers & Volume',
-      subtitle: 'Spot momentum and understand why stock prices move each trading day.',
     },
   ];
 
@@ -55,16 +49,22 @@ export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, on
       data-name="Home Page for Begineers"
     >
       {/* Top Greeting */}
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div>
-        <h1 className="text-[22px] font-bold text-[#17211D] tracking-tight">
-          Good morning, {userName} 👋
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="w-[30px] h-[30px] shrink-0 rounded-full bg-[#009966] text-white flex items-center justify-center">
+          <User className="w-5 h-5" />
+        </div>
+        <div className="flex-1">
+        <h1 className="text-[16px] font-semibold text-[#17211D]">
+          Good morning, {userName}
         </h1>
-        <p className="text-[13px] text-[#76837D] font-medium mt-0.5">
-          Lets keep learning and growing
+        <p className="text-[14px] text-[#414D48]">
+          Let’s keep learning and growing
         </p>
         </div>
-        <button type="button" onClick={onOpenNotifications} aria-label="Notifications" className="p-2 rounded-xl bg-white border border-[#E3EAE6] text-[#17211D] cursor-pointer">
+        <button type="button" onClick={onViewAllStocks} aria-label="Search stocks" className="p-1.5 text-[#414D48] cursor-pointer">
+          <Search className="w-5 h-5" />
+        </button>
+        <button type="button" onClick={onOpenNotifications} aria-label="Notifications" className="p-1.5 text-[#414D48] cursor-pointer">
           <Bell className="w-5 h-5" />
         </button>
       </div>
@@ -79,12 +79,14 @@ export const Home = ({ userName = 'Investor', onSelectStock, onViewAllStocks, on
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
             onClick={onOpenGuide}
-            className="w-full bg-[#009966] text-white rounded-2xl p-5 shadow-md relative overflow-hidden cursor-pointer"
+            className="w-full min-h-[126px] flex flex-col justify-center bg-[#006B48] text-white rounded-2xl p-5 shadow-md relative overflow-hidden cursor-pointer"
           >
             <div className="relative z-10">
+              {guideCards[activeCardIndex].badge && (
               <div className="inline-flex items-center bg-white/20 text-white text-[12px] font-medium px-2.5 py-1 rounded-full mb-2.5 backdrop-blur-sm">
                 <span>{guideCards[activeCardIndex].badge}</span>
               </div>
+              )}
               <h2 className="text-[20px] font-semibold leading-snug tracking-tight mb-1.5">
                 {guideCards[activeCardIndex].title}
               </h2>

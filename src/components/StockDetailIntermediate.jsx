@@ -13,7 +13,8 @@ import {
   ShieldCheck, 
   DollarSign, 
   Layers, 
-  Info 
+  Info,
+  Check
 } from 'lucide-react';
 
 /**
@@ -46,7 +47,23 @@ export const StockDetailIntermediate = ({
   onViewFullFinancials
 }) => {
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'financials' | 'news'
+  const [copied, setCopied] = useState(false);
   const isPositive = stock.changePercent >= 0;
+
+  // Phone share sheet where available, otherwise copy to the clipboard
+  const share = async () => {
+    const text = `${stock.name} (${stock.symbol}) ₦${stock.price}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: stock.name, text });
+      } else {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+      }
+    } catch {
+      // The user closed the share sheet
+    }
+  };
 
   return (
     <motion.div
@@ -86,9 +103,11 @@ export const StockDetailIntermediate = ({
             </button>
             <button
               type="button"
+              onClick={share}
+              aria-label="Share"
               className="w-10 h-10 rounded-xl bg-[#F7FAF9] border border-[#E3EAE6] flex items-center justify-center text-[#17211D] hover:bg-[#F3FAF7] transition-colors cursor-pointer"
             >
-              <Share2 className="w-4 h-4" />
+              {copied ? <Check className="w-4 h-4 text-[#009966]" /> : <Share2 className="w-4 h-4" />}
             </button>
           </div>
         </div>

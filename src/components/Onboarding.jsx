@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUp,
@@ -287,6 +287,12 @@ export const Onboarding = ({ onStartExploring, onCreateAccount, onSignIn }) => {
   ];
 
   const current = slides[currentSlide];
+
+  // Move to the next slide every 4 seconds; a swipe or tap restarts the wait
+  useEffect(() => {
+    const timer = setTimeout(() => setCurrentSlide((prev) => (prev + 1) % slides.length), 4000);
+    return () => clearTimeout(timer);
+  }, [currentSlide]);
 
   return (
     <div

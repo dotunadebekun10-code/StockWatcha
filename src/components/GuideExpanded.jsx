@@ -279,6 +279,15 @@ export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz, initialModul
               {activePageData.heading}
             </p>
           </div>
+          {activeModuleIndex === 0 && (
+            /* Export of the Figma illustration; the gradient shows if the file is missing */
+            <img
+              src="/guide-stock-market.png"
+              alt="Investors riding a falling stock market roller coaster"
+              onError={(e) => { e.currentTarget.style.display = 'none'; }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          )}
         </div>
 
         {/* Lesson Content */}
@@ -289,12 +298,18 @@ export const GuideExpanded = ({ onBack, onOpenSettings, onOpenQuiz, initialModul
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="px-2"
+            className="px-2.5"
           >
+            {activeModuleIndex === 0 && currentPage === 1 && (
+              <p className="text-[15px] leading-[19px] text-[#414D48] mb-6">
+                <span className="font-semibold">Estimated read:</span>
+                <span className="text-[#33AD82]"> 3 minutes</span>
+              </p>
+            )}
             <h2 className="text-[17px] font-semibold text-[#17211D] leading-[20px] tracking-[-0.034px] mb-3.5">
               {activePageData.heading}
             </h2>
-            <div className="flex flex-col gap-3 text-[14px] text-[#414D48] leading-[21px] tracking-[-0.028px]">
+            <div className="flex flex-col text-[14px] text-[#414D48] leading-[21px] tracking-[-0.028px]">
               {activePageData.paragraphs.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}

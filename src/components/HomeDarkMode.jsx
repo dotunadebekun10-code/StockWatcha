@@ -34,6 +34,7 @@ export const HomeDarkMode = ({
   onToggleTheme
 }) => {
   const [activeMoverTab, setActiveMoverTab] = useState('active');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const featuredStock = {
     symbol: 'NEIMETH',
@@ -74,6 +75,12 @@ export const HomeDarkMode = ({
     }
   ];
 
+  // Search the companies shown on this screen
+  const query = searchQuery.trim().toLowerCase();
+  const results = query
+    ? movers.filter((s) => `${s.symbol} ${s.name} ${s.sector}`.toLowerCase().includes(query))
+    : [];
+
   return (
     <motion.div
       className="min-h-screen bg-[#0F1713] text-[#F7FAF9] pb-28 pt-4 px-4 sm:px-6 max-w-[440px] mx-auto flex flex-col gap-5"
@@ -113,10 +120,24 @@ export const HomeDarkMode = ({
         <Search className="w-4 h-4 text-[#7A9588] absolute left-3.5 top-1/2 -translate-y-1/2" />
         <input
           type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search stocks, sectors, or tickers..."
           className="w-full bg-[#17231D] border border-[#2B3B33] rounded-2xl pl-10 pr-4 py-3 text-[13.5px] text-white placeholder-[#7A9588] focus:outline-none focus:ring-2 focus:ring-[#00E599]/30 focus:border-[#00E599]"
         />
       </div>
+
+      {/* Search results */}
+      {query && (
+        <div className="bg-[#17231D] border border-[#2B3B33] rounded-2xl overflow-hidden">
+          {results.length === 0 && <p className="p-4 text-[13px] text-[#7A9588]">No matching company</p>}
+          {results.map((s) => (
+            <button key={s.symbol} type="button" onClick={() => onSelectStock && onSelectStock(s)} className="w-full px-4 py-3 text-left text-[13.5px] text-white cursor-pointer">
+              <span className="font-bold">{s.symbol}</span> · {s.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Featured Company (Neimeth Pharmaceuticals - Figma 1725:1080) */}
       <div>

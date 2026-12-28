@@ -142,6 +142,14 @@ export const HomeGuest = ({
 
   const currentList = marketMovers[activeMoverTab] || marketMovers.active;
 
+  // Search every company shown on this screen
+  const query = searchQuery.trim().toLowerCase();
+  const results = query
+    ? [featuredCompany, ...Object.values(marketMovers).flat()]
+        .filter((s, i, all) => all.findIndex((x) => x.symbol === s.symbol) === i)
+        .filter((s) => `${s.symbol} ${s.name} ${s.sector}`.toLowerCase().includes(query))
+    : [];
+
   return (
     <motion.div
       className="min-h-screen bg-[#F7FAF9] pb-28 pt-4 px-4 sm:px-6 max-w-[440px] mx-auto flex flex-col gap-5"
@@ -188,6 +196,18 @@ export const HomeGuest = ({
           className="w-full bg-white border border-[#E3EAE6] rounded-2xl pl-10 pr-4 py-3 text-[13.5px] text-[#17211D] placeholder-[#9CA5A0] focus:outline-none focus:ring-2 focus:ring-[#009966]/20 focus:border-[#009966] shadow-xs"
         />
       </div>
+
+      {/* Search results */}
+      {query && (
+        <div className="bg-white border border-[#E3EAE6] rounded-2xl overflow-hidden">
+          {results.length === 0 && <p className="p-4 text-[13px] text-[#76837D]">No matching company</p>}
+          {results.map((s) => (
+            <button key={s.symbol} type="button" onClick={() => onSelectStock && onSelectStock(s)} className="w-full px-4 py-3 text-left text-[13.5px] text-[#17211D] cursor-pointer">
+              <span className="font-bold">{s.symbol}</span> · {s.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Section 1: Company to explore (Figma 1472:857) */}
       <div>

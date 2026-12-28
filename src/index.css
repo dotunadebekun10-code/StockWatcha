@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Compact mode (Appearance settings) */
+html.compact .p-5 { padding: 0.875rem; }
+html.compact .p-4 { padding: 0.625rem; }
+html.compact .py-4 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+html.compact .gap-5 { gap: 0.75rem; }
+html.compact .gap-4 { gap: 0.625rem; }
+html.compact .mb-6 { margin-bottom: 0.875rem; }
+html.compact .mb-5 { margin-bottom: 0.75rem; }
+
 @layer base {
   body {
     @apply bg-[#F7FAF9] text-[#17211D] font-sans antialiased transition-colors duration-200;

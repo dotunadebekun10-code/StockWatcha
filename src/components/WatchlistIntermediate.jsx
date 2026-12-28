@@ -37,38 +37,8 @@ export const WatchlistIntermediate = ({
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'performances' | 'news'
 
   // Default mock portfolio holdings for intermediate demonstration
-  const intermediateHoldings = watchlist.length > 0 ? watchlist : [
-    {
-      symbol: 'MTNN',
-      name: 'MTN Nigeria Communications',
-      price: 420.0,
-      changePercent: 2.80,
-      marketCap: '₦4.15T',
-      sharesHeld: 2500,
-      costBasis: 400.0,
-      sector: 'Telecommunications'
-    },
-    {
-      symbol: 'DANGCEM',
-      name: 'Dangote Cement Plc',
-      price: 675.0,
-      changePercent: 2.27,
-      marketCap: '₦11.50T',
-      sharesHeld: 1500,
-      costBasis: 630.0,
-      sector: 'Industrial Goods'
-    },
-    {
-      symbol: 'GTCO',
-      name: 'Guaranty Trust Holding Co',
-      price: 52.5,
-      changePercent: 1.15,
-      marketCap: '₦1.54T',
-      sharesHeld: 20000,
-      costBasis: 48.0,
-      sector: 'Banking'
-    }
-  ];
+  const intermediateHoldings = watchlist;
+  const gainers = watchlist.filter((s) => (s.changePercent || 0) >= 0).length;
 
   return (
     <motion.div
@@ -83,7 +53,7 @@ export const WatchlistIntermediate = ({
       {/* Header */}
       <div className="pt-2">
         <span className="text-[11px] font-bold text-[#7C3AED] uppercase tracking-wider bg-[#EDE9FE] px-2.5 py-0.5 rounded-full">
-          Intermediate Portfolio View
+          Intermediate View
         </span>
         <h1 className="text-[22px] font-extrabold text-[#17211D] tracking-tight mt-1.5 leading-tight">
           My Watchlist
@@ -114,37 +84,24 @@ export const WatchlistIntermediate = ({
         ))}
       </div>
 
-      {/* Portfolio Value Summary Card (Figma node 1076:1680) */}
-      <div className="bg-white border border-[#E3EAE6] rounded-2xl p-5 shadow-sm">
-        <p className="text-[12px] text-[#76837D] font-semibold uppercase tracking-wider">
-          Watchlist Value
-        </p>
-        <p className="text-[28px] font-extrabold text-[#17211D] tracking-tight mt-1">
-          ₦3,110,000
-        </p>
-
-        <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-[#F0F4F2]">
-          <div>
-            <p className="text-[11px] text-[#76837D] font-medium">Day Change</p>
-            <div className="flex items-center gap-1 mt-0.5">
-              <span className="text-[14px] font-bold text-[#15803D]">+₦10,000</span>
-              <span className="text-[11px] font-bold text-[#15803D]">(+1.13%)</span>
-            </div>
+      {/* Watchlist summary */}
+      <div className="bg-white border border-[#E3EAE6] rounded-2xl p-5 shadow-sm grid grid-cols-3 gap-3 text-center">
+        {[
+          { label: 'Companies', value: watchlist.length, color: 'text-[#17211D]' },
+          { label: 'Up today', value: gainers, color: 'text-[#15803D]' },
+          { label: 'Down today', value: watchlist.length - gainers, color: 'text-[#DC2626]' }
+        ].map((item) => (
+          <div key={item.label}>
+            <p className={`text-[24px] font-extrabold ${item.color}`}>{item.value}</p>
+            <p className="text-[11px] text-[#76837D] font-medium">{item.label}</p>
           </div>
-          <div>
-            <p className="text-[11px] text-[#76837D] font-medium">Total Gain</p>
-            <div className="flex items-center gap-1 mt-0.5">
-              <span className="text-[14px] font-bold text-[#15803D]">+₦80,000</span>
-              <span className="text-[11px] font-bold text-[#15803D]">(+4.13%)</span>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Holdings Section */}
       <div>
         <div className="flex items-center justify-between mb-2 px-1">
-          <h2 className="text-[14px] font-bold text-[#17211D]">Watchlist Holdings</h2>
+          <h2 className="text-[14px] font-bold text-[#17211D]">Saved Companies</h2>
           <button
             type="button"
             onClick={onExploreStocks}
@@ -194,7 +151,7 @@ export const WatchlistIntermediate = ({
                     ₦{stock.price?.toFixed(2) || '0.00'}
                   </p>
                   <p className="text-[10px] text-[#76837D]">
-                    {stock.sharesHeld ? `${stock.sharesHeld} shares` : 'Tracking'}
+                    Tracking
                   </p>
                 </div>
 

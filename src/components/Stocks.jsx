@@ -6,7 +6,7 @@ export const Stocks = ({ onSelectStock, onBrowseSectors }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = ['All', 'Banking', 'Consumer Goods', 'Industrials', 'Energy', 'Telecommunications', 'Insurance'];
+  const categories = ['All', 'Banking', 'Energy', 'Telecommunications', 'Consumer Goods', 'Industrials', 'Insurance'];
 
   const filteredStocks = MOCK_STOCKS.filter((stock) => {
     const matchesCategory = selectedCategory === 'All' || stock.sector.toLowerCase().includes(selectedCategory.toLowerCase());
@@ -20,16 +20,6 @@ export const Stocks = ({ onSelectStock, onBrowseSectors }) => {
       data-node-id="1040:918"
       data-name="Stocks Page for Begineers"
     >
-      {/* Header */}
-      <div className="mb-4">
-        <h1 className="text-[22px] font-bold text-[#17211D] tracking-tight">
-          Explore Stocks
-        </h1>
-        <p className="text-[14px] text-[#76837D] mt-0.5">
-          Nigerian Exchange (NGX) equities made simple
-        </p>
-      </div>
-
       {/* Search Input */}
       <div className="relative mb-5">
         <Search className="w-4 h-4 text-[#76837D] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -37,8 +27,8 @@ export const Stocks = ({ onSelectStock, onBrowseSectors }) => {
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search by company or ticker (e.g. GTCO, Dangote)"
-          className="w-full h-11 pl-10 pr-4 bg-white border border-[#E3EAE6] rounded-xl text-[14px] text-[#17211D] placeholder:text-[#A5B2AC] focus:outline-none focus:ring-2 focus:ring-[#009966]/20 focus:border-[#009966] transition-all"
+          placeholder="Search companies or stocks"
+          className="w-full h-[46px] pl-10 pr-4 bg-[#F1F5F9] border border-[#E3EAE6] rounded-xl text-[14px] text-[#17211D] placeholder:text-[#A5B2AC] focus:outline-none focus:ring-2 focus:ring-[#009966]/20 focus:border-[#009966] transition-all"
         />
       </div>
 
@@ -63,20 +53,20 @@ export const Stocks = ({ onSelectStock, onBrowseSectors }) => {
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+            className={`px-4 py-1.5 rounded-[10px] text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
               selectedCategory === cat
                 ? 'bg-[#009966] text-white shadow-sm'
-                : 'bg-white text-[#414D48] border border-[#E3EAE6] hover:bg-[#F3FAF7]'
+                : 'bg-[#EBF0EE] text-[#009966]'
             }`}
           >
-            {cat}
+            {cat === 'Telecommunications' ? 'Tech' : cat}
           </button>
         ))}
       </div>
 
       {/* Section Title */}
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-[16px] font-semibold text-[#17211D]">
+        <h2 className="text-[15px] font-medium text-[#009966]">
           {selectedCategory === 'All' ? 'Popular for Beginners' : `${selectedCategory} Stocks`}
         </h2>
       </div>
@@ -95,12 +85,12 @@ export const Stocks = ({ onSelectStock, onBrowseSectors }) => {
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="text-[15px] font-semibold text-[#17211D] leading-tight">
+                  <h3 className="text-[15px] font-medium text-[#009966] leading-tight">
                     {stock.name}
                   </h3>
                 </div>
                 <p className="text-[12.5px] text-[#76837D] mt-0.5 uppercase tracking-wide">
-                  {stock.symbol} · {stock.sector}
+                  {stock.sector}
                 </p>
               </div>
             </div>

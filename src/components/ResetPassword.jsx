@@ -109,7 +109,7 @@ export const ResetPassword = ({
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full h-[48px] bg-[#009966] hover:bg-[#008055] active:bg-[#007049] text-white text-[16px] font-semibold rounded-[12px] shadow-[0px_9.68px_14.52px_-2.9px_rgba(0,153,102,0.2),0px_3.87px_5.81px_-3.87px_rgba(0,153,102,0.15)] transition-all flex items-center justify-center active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+            className="w-full h-[48px] bg-[#006B48] hover:bg-[#005A3C] active:bg-[#004D33] text-white text-[16px] font-semibold rounded-[12px] shadow-[0px_9.68px_14.52px_-2.9px_rgba(0,153,102,0.2),0px_3.87px_5.81px_-3.87px_rgba(0,153,102,0.15)] transition-all flex items-center justify-center active:scale-[0.99] disabled:opacity-60 cursor-pointer"
             data-node-id="1734:20578"
           >
             {isLoading ? (
