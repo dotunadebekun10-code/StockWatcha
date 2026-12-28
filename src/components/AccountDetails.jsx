@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ChevronRight, Check, AlertTriangle, KeyRound } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Check, AlertTriangle, KeyRound } from 'lucide-react';
 
 export const AccountDetails = ({ userEmail, onBack, onSignOut, onOpenDeleteAccount, onOpenUpdatePassword }) => {
   const [showDeleteFlow, setShowDeleteFlow] = useState(false);
@@ -55,32 +55,32 @@ export const AccountDetails = ({ userEmail, onBack, onSignOut, onOpenDeleteAccou
             exit={{ opacity: 0 }}
           >
             {/* Header */}
-            <div className="flex items-center gap-3.5 mb-6 pt-2">
+            <div className="relative flex items-center justify-center h-10 mb-6 pt-2">
               <button
                 type="button"
                 onClick={onBack}
-                className="w-10 h-10 rounded-full bg-white border border-[#E3EAE6] flex items-center justify-center text-[#17211D] hover:bg-gray-50 transition-colors shadow-sm cursor-pointer"
+                className="absolute left-0 p-1 text-[#414D48] cursor-pointer"
                 aria-label="Back"
               >
-                <ArrowLeft className="w-5 h-5" />
+                <ChevronLeft className="w-5 h-5" />
               </button>
-              <h1 className="text-[20px] font-bold text-[#17211D] tracking-tight">
+              <h1 className="text-[16px] font-semibold text-[#17211D]">
                 Account Details
               </h1>
             </div>
 
             {/* Profile Section */}
-            <div className="mb-6">
-              <h2 className="text-[13px] font-bold text-[#76837D] uppercase tracking-wider mb-2.5 px-1">
+            <div className="mb-16">
+              <h2 className="text-[16px] font-semibold text-[#17211D] mb-2">
                 Profile
               </h2>
-              <div className="bg-white border border-[#E3EAE6] rounded-2xl divide-y divide-[#E3EAE6] shadow-sm overflow-hidden">
+              <div className="divide-y divide-[#E3EAE6] border-b border-[#E3EAE6]">
                 {/* Email Address */}
-                <div className="p-4 sm:p-4.5 flex items-center justify-between">
-                  <span className="text-[14.5px] font-medium text-[#17211D]">
+                <div className="py-5 flex items-center justify-between">
+                  <span className="text-[14.5px] text-[#76837D]">
                     Email Address
                   </span>
-                  <span className="text-[14px] text-[#414D48] font-normal truncate max-w-[200px]">
+                  <span className="text-[14px] text-[#17211D] truncate max-w-[200px]">
                     {userEmail || 'Perry@example.com'}
                   </span>
                 </div>
@@ -89,34 +89,24 @@ export const AccountDetails = ({ userEmail, onBack, onSignOut, onOpenDeleteAccou
                 <button
                   type="button"
                   onClick={() => (onOpenUpdatePassword ? onOpenUpdatePassword() : setShowPasswordModal(true))}
-                  className="w-full p-4 sm:p-4.5 flex items-center justify-between hover:bg-[#F7FAF9] transition-colors text-left cursor-pointer"
+                  className="w-full py-5 flex items-center justify-between text-left cursor-pointer"
                 >
-                  <span className="text-[14.5px] font-medium text-[#17211D]">
+                  <span className="text-[14.5px] text-[#76837D]">
                     Update Password
                   </span>
-                  <ChevronRight className="w-4 h-4 text-[#76837D]" />
+                  <ChevronRight className="w-4 h-4 text-[#17211D]" />
                 </button>
               </div>
             </div>
 
-            {/* Danger Zone: Delete Account */}
-            <div>
-              <h2 className="text-[13px] font-bold text-[#DC2626] uppercase tracking-wider mb-2.5 px-1">
-                Danger Zone
-              </h2>
-              <div className="bg-white border border-red-100 rounded-2xl shadow-sm overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => (onOpenDeleteAccount ? onOpenDeleteAccount() : setShowDeleteFlow(true))}
-                  className="w-full p-4 sm:p-4.5 flex items-center justify-between hover:bg-red-50/50 transition-colors text-left cursor-pointer"
-                >
-                  <span className="text-[14.5px] font-semibold text-[#DC2626]">
-                    Delete Account
-                  </span>
-                  <ChevronRight className="w-4 h-4 text-[#DC2626]" />
-                </button>
-              </div>
-            </div>
+            {/* Delete Account */}
+            <button
+              type="button"
+              onClick={() => (onOpenDeleteAccount ? onOpenDeleteAccount() : setShowDeleteFlow(true))}
+              className="text-[14.5px] text-[#DC2626] text-left cursor-pointer"
+            >
+              Delete Account
+            </button>
           </motion.div>
         ) : (
           /* Delete Account Confirmation Flow (Figma node 1981:5660) */

@@ -13,7 +13,8 @@ import {
   Zap, 
   BookOpen,
   ArrowUpRight,
-  TrendingDown
+  TrendingDown,
+  User
 } from 'lucide-react';
 
 /**
@@ -45,6 +46,7 @@ export const HomeGuest = ({
 }) => {
   const [activeMoverTab, setActiveMoverTab] = useState('active'); // 'active' | 'gainers' | 'losers'
   const [searchQuery, setSearchQuery] = useState('');
+  const [showSearch, setShowSearch] = useState(false);
 
   const featuredCompany = {
     symbol: 'DANGCEM',
@@ -160,41 +162,45 @@ export const HomeGuest = ({
       data-node-id="1472:857"
       data-name="Home Page for Guest"
     >
-      {/* Top Banner / Greeting */}
-      <div className="pt-2">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-bold text-[#009966] uppercase tracking-wider bg-[#E6F5EF] px-2.5 py-0.5 rounded-full">
-              Guest Explorer Mode
-            </span>
-            <h1 className="text-[22px] font-extrabold text-[#17211D] tracking-tight mt-1.5 leading-tight">
-              Welcome to Stockwatcha
-            </h1>
-          </div>
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.95 }}
-            onClick={onCreateAccount}
-            className="px-3.5 py-2 rounded-xl bg-[#006B48] text-white text-[12px] font-bold shadow-xs hover:bg-[#005A3C] transition-colors cursor-pointer"
-          >
-            Sign Up
-          </motion.button>
-        </div>
-        <p className="text-[14px] text-[#414D48] mt-1 font-medium leading-snug">
-          Understand the market. Make better decisions.
-        </p>
+      {/* Header: brand, search and account */}
+      <div className="flex items-center gap-3 pt-2">
+        <h1 className="flex-1 text-[18px] font-semibold text-[#009966]">StockWatcha</h1>
+        <button
+          type="button"
+          onClick={() => {
+            setShowSearch((v) => !v);
+            setSearchQuery('');
+          }}
+          aria-label="Search"
+          className="p-1.5 text-[#414D48] cursor-pointer"
+        >
+          <Search className="w-5 h-5" />
+        </button>
+        <button type="button" onClick={onCreateAccount} aria-label="Create account" className="p-1.5 text-[#414D48] cursor-pointer">
+          <User className="w-5 h-5" />
+        </button>
       </div>
 
-      {/* Search Input */}
-      <div className="relative">
-        <Search className="w-4 h-4 text-[#9CA5A0] absolute left-3.5 top-1/2 -translate-y-1/2" />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search stocks, sectors, or tickers (e.g. DANGCEM)"
-          className="w-full bg-white border border-[#E3EAE6] rounded-2xl pl-10 pr-4 py-3 text-[13.5px] text-[#17211D] placeholder-[#9CA5A0] focus:outline-none focus:ring-2 focus:ring-[#009966]/20 focus:border-[#009966] shadow-xs"
-        />
+      {showSearch && (
+        <div className="relative">
+          <Search className="w-4 h-4 text-[#9CA5A0] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            autoFocus
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search companies or stocks"
+            className="w-full bg-white border border-[#E3EAE6] rounded-2xl pl-10 pr-4 py-3 text-[13.5px] text-[#17211D] placeholder-[#9CA5A0] focus:outline-none focus:ring-2 focus:ring-[#009966]/20 focus:border-[#009966]"
+          />
+        </div>
+      )}
+
+      {/* Welcome banner */}
+      <div className="bg-[#006B48] text-white rounded-2xl p-6 min-h-[126px] flex flex-col justify-center shadow-md">
+        <p className="text-[15px]">Welcome to Stockwatcha 👋</p>
+        <p className="text-[16px] font-semibold mt-2 leading-snug">
+          Understand the market.<br />Make better decisions.
+        </p>
       </div>
 
       {/* Search results */}

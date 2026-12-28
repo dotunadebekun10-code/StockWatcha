@@ -112,13 +112,13 @@ export const Guide = ({ onOpenLesson, onOpenSettings, onSwitchToIntermediate }) 
       </div>
 
       {/* Segmented Path Toggle */}
-      <div className="bg-white border border-[#E3EAE6] p-1 rounded-xl flex items-center mb-6 shadow-sm relative">
+      <div className="bg-[#F1F5F9] p-1 rounded-xl flex items-center mb-6 relative">
         <button
           type="button"
           onClick={() => setLearningPath('beginner')}
           className={`relative z-10 flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
             learningPath === 'beginner'
-              ? 'text-white'
+              ? 'text-[#009966]'
               : 'text-[#76837D] hover:text-[#17211D]'
           }`}
         >
@@ -126,17 +126,11 @@ export const Guide = ({ onOpenLesson, onOpenSettings, onSwitchToIntermediate }) 
             <motion.div
               layoutId="guidePathPill"
               transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-              className="absolute inset-0 bg-[#009966] rounded-lg shadow-sm -z-10"
+              className="absolute inset-0 bg-white rounded-lg shadow-md -z-10"
             />
           )}
           <span>Beginner Path</span>
-          <span
-            className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${
-              learningPath === 'beginner'
-                ? 'bg-white/20 text-white'
-                : 'bg-[#E6F5F0] text-[#009966]'
-            }`}
-          >
+          <span className="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center bg-[#009966] text-white">
             7
           </span>
         </button>
@@ -172,7 +166,7 @@ export const Guide = ({ onOpenLesson, onOpenSettings, onSwitchToIntermediate }) 
             <div
               key={index}
               onClick={() => onOpenLesson && onOpenLesson(card.moduleIndex)}
-              className="bg-white border border-[#E3EAE6] rounded-2xl p-5 shadow-sm hover:border-[#009966]/40 hover:shadow-md transition-all cursor-pointer flex items-center justify-between gap-4 min-h-[155px]"
+              className="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center justify-between gap-4 min-h-[155px]"
             >
               <div className="flex-1 min-w-0">
                 <h2 className="text-[16px] font-semibold text-[#17211D] leading-snug mb-2">

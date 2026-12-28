@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { MOCK_STOCKS } from '../data/mockStocks';
 
 export const MarketMovers = ({ onBack, onSelectStock }) => {
@@ -26,20 +26,18 @@ export const MarketMovers = ({ onBack, onSelectStock }) => {
       data-name="Market Movers Page"
     >
       {/* Header */}
-      <div className="flex items-center gap-3.5 mb-5">
+      <div className="relative flex items-center justify-center h-10 mb-5">
         <button
           type="button"
           onClick={onBack}
           aria-label="Back"
-          className="w-10 h-10 rounded-xl bg-white border border-[#E3EAE6] flex items-center justify-center text-[#17211D] hover:bg-[#F3FAF7] transition-colors cursor-pointer shadow-sm"
+          className="absolute left-0 p-1 text-[#414D48] cursor-pointer"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ChevronLeft className="w-5 h-5" />
         </button>
-        <div>
-          <h1 className="text-[20px] font-bold text-[#17211D] tracking-tight">
-            Market Movers
-          </h1>
-        </div>
+        <h1 className="text-[16px] font-semibold text-[#17211D]">
+          Market Movers
+        </h1>
       </div>
 
       {/* Tabs */}
@@ -76,18 +74,18 @@ export const MarketMovers = ({ onBack, onSelectStock }) => {
           <div
             key={stock.symbol}
             onClick={() => onSelectStock(stock)}
-            className="bg-white border border-[#E3EAE6] rounded-2xl p-4 flex items-center justify-between hover:border-[#009966]/40 transition-all cursor-pointer shadow-sm"
+            className="bg-white rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer shadow-sm"
           >
-            <div className="flex items-center gap-3.5">
+            <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-11 h-11 rounded-xl bg-[#E6F5F0] text-[#009966] font-bold text-sm flex items-center justify-center border border-[#009966]/15">
                 {stock.symbol.slice(0, 4)}
               </div>
-              <div>
-                <h3 className="text-[15px] font-semibold text-[#17211D] leading-tight">
+              <div className="min-w-0">
+                <h3 className="text-[15px] font-semibold text-[#17211D] leading-tight truncate">
                   {stock.name}
                 </h3>
-                <p className="text-[12.5px] text-[#76837D] mt-0.5 uppercase">
-                  {stock.symbol} · {stock.sector}
+                <p className="text-[12.5px] text-[#76837D] mt-0.5 truncate">
+                  {stock.symbol} · NGX · {stock.sector}
                 </p>
               </div>
             </div>
@@ -96,14 +94,9 @@ export const MarketMovers = ({ onBack, onSelectStock }) => {
               <p className="text-[15px] font-semibold text-[#17211D]">
                 ₦{stock.price.toFixed(2)}
               </p>
-              <p className={`text-[12.5px] font-medium inline-flex items-center ${
-                stock.isPositive ? 'text-[#00A63E]' : 'text-[#DC2626]'
+              <p className={`text-[12.5px] font-medium ${
+                stock.isPositive ? 'text-[#15803D]' : 'text-[#DC2626]'
               }`}>
-                {stock.isPositive ? (
-                  <ArrowUpRight className="w-3.5 h-3.5 mr-0.5" />
-                ) : (
-                  <ArrowDownRight className="w-3.5 h-3.5 mr-0.5" />
-                )}
                 {stock.isPositive ? '+' : ''}{stock.changePercent}%
               </p>
             </div>
